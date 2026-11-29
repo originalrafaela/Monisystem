@@ -21,7 +21,9 @@ export function createAndroidFirebaseServices(config: Pick<FirebaseClientConfigu
     async googleSignIn() {
       await GoogleSignin.hasPlayServices({ showPlayServicesUpdateDialog: true });
       const response = await GoogleSignin.signIn();
-      return isSuccessResponse(response) ? response.data.idToken : null;
+      if (!isSuccessResponse(response)) return null;
+      if (!response.data.idToken) throw { code: 'NO_ID_TOKEN' };
+      return response.data.idToken;
     },
     async firebaseSignIn(token) { await signInWithCredential(auth, GoogleAuthProvider.credential(token)); },
     async firebaseSignOut() { await signOut(auth); },

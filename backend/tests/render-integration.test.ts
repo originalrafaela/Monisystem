@@ -11,7 +11,9 @@ import { initializeTestEnvironment, assertFails, type RulesTestEnvironment } fro
 import { doc, getDoc, setDoc } from 'firebase/firestore';
 import sharp from 'sharp';
 import { Backend } from '../src/backend';
-import { DAY, RETENTION } from '../src/core';
+import { time } from '../src/persistence';
+import { planRetention } from '../src/retention-plan';
+import { DAY, RETENTION, createReportSchema } from '../src/core';
 
 const projectId = 'demo-monisystem';
 process.env.GCLOUD_PROJECT = projectId;
@@ -40,7 +42,7 @@ before(async () => {
   bucket = new SupabasePhotoBucket({ url: `http://127.0.0.1:${address.port}`, serviceRoleKey: 'test-service-key', bucket: 'test-photos', allowLocalTestServer: true });
   await bucket.assertPrivate();
   backend = new Backend(db, bucket, { now: () => now, metricRetentionDays: 14, notificationSelection: 'intersection' });
-  api = createApiServer({ backend, verifyToken: async token => { const user = await getAuth(app).verifyIdToken(token, true); return { uid: user.uid }; } });
+  api = createApiServer({ backend, verifyToken: async token => { const user = await getAuth(app).verifyIdToken(token, true); return { uid: user.uid, ...(typeof user.name === 'string' ? { name: user.name } : {}), ...(typeof user.email === 'string' ? { email: user.email } : {}) }; } });
   await new Promise<void>(resolve => api.listen(0, '127.0.0.1', resolve));
   const apiAddress = api.address(); assert.ok(apiAddress && typeof apiAddress === 'object'); endpoint = `http://127.0.0.1:${apiAddress.port}/api`;
 
@@ -146,7 +148,7 @@ test('Render HTTP + Firebase emulators + private Supabase REST fixture', async t
     assert.equal(one.incidentId, two.incidentId);
     assert.equal((await db.doc(`incidents/${one.incidentId}`).get()).get('reportCount'), 2);
   });
-  await t.test('geohash feed filters real 5km radius, category and sorts time descending', async () => {
+  await t.test('geohash feed filters configured radius up to 10km, category and sorts time descending', async () => {
     const outside = await report('outside-radius', { ...center, latitude: center.latitude + 0.06 });
     const result = await backend.getFeed('alice', feed);
     assert.ok(result.items.length > 0);
@@ -155,7 +157,9 @@ test('Render HTTP + Firebase emulators + private Supabase REST fixture', async t
     assert.deepEqual(times, [...times].sort((a, b) => b - a));
     const filtered = await backend.getFeed('alice', { ...feed, categoryIds: ['traffic'] });
     assert.ok(filtered.items.every(item => item.categoryId === 'traffic'));
-    await assert.rejects(() => backend.getFeed('alice', { ...feed, radiusMeters: 5001 }));
+    const expanded = await backend.getFeed('alice', { ...feed, radiusMeters: 10_000 });
+    assert.ok(expanded.items.some(item => item.id === outside.incidentId), 'relato a mais de 5 km entra no feed de 10 km');
+    await assert.rejects(() => backend.getFeed('alice', { ...feed, radiusMeters: 10_001 }));
     await assert.rejects(() => backend.getFeed('alice', { ...feed, center: null }));
   });
   await t.test('pagination is bound to user and filters', async () => {
@@ -181,7 +185,7 @@ test('Render HTTP + Firebase emulators + private Supabase REST fixture', async t
     await assert.rejects(() => backend.registerOwnDevice('alice', { id: 'eleventh', pushToken: 'synthetic-token', platform: 'android', updatedAt: now }));
     await backend.unregisterOwnDevice('alice', { deviceId: 'android-test' });
   });
-  await t.test('logical alert expiry preserves history; 14 days excludes reports and photo without cleanup', async () => {
+  await t.test('logical alert expiry preserves history; 15 days excludes reports and photo without cleanup', async () => {
     const publication = await report('retention-report');
     now += DAY + 1;
     assert.equal((await backend.getFeed('alice', feed)).items.length, 0);
@@ -205,5 +209,155 @@ test('Render HTTP + Firebase emulators + private Supabase REST fixture', async t
     assert.equal(response.status, 200);
     const body = await response.json() as { ok: boolean };
     assert.equal(body.ok, true);
+  });
+  await t.test('title compatibility, representative title and 15-day photo lifetime', async () => {
+    const upload = await photo('titled-user');
+    const input = { title: '  Rua bloqueada  ', idempotencyKey: 'title-contract-001', description: 'Relato com título', categoryId: 'flood', photoUploadId: upload.uploadId, location: center };
+    const publication = await backend.createReport('titled-user', input);
+    assert.equal(publication.title, 'Rua bloqueada');
+    assert.equal(publication.deleteAfter - publication.createdAt, 15 * DAY);
+    assert.equal((await db.doc(`incidents/${publication.incidentId}`).get()).get('title'), 'Rua bloqueada');
+    await assert.rejects(() => backend.createReport('titled-user', { ...input, title: 'Outro título' }));
+    assert.equal(createReportSchema.safeParse({ ...input, title: ' a ' }).success, false);
+    assert.equal(createReportSchema.safeParse({ ...input, title: 'a'.repeat(121) }).success, false);
+    const legacy = await report('legacy-title-001');
+    assert.equal(legacy.title, null);
+    assert.equal(legacy.incidentId, publication.incidentId);
+    assert.equal((await db.doc(`incidents/${publication.incidentId}`).get()).get('title'), 'Rua bloqueada');
+    const previous = now;
+    now = publication.createdAt + 14 * DAY + 1;
+    assert.ok((await backend.readPhoto('titled-user', { storagePath: publication.photo.storagePath })).length);
+    now = previous;
+  });
+  await t.test('own reports paginate over 2000 without geography, isolate cursors and enforce exact window', async () => {
+    const base = { ownerUid: 'bulk-user', publicProfileId: 'bulk-profile', incidentId: 'bulk-incident',
+      description: 'Relato sintético', categoryId: 'flood', photo: { storagePath: 'processed/test/photo.jpg', contentType: 'image/jpeg', width: 1, height: 1 },
+      location: { latitude: 40, longitude: 20 }, geohash: 'far', regionId: 'other-region',
+      createdAt: time(now - 1), alertExpiresAt: time(now - 1), deleteAfter: time(now + RETENTION - 1), deletionState: 'retained' };
+    for (let start = 0; start < 2005; start += 400) {
+      const batch = db.batch();
+      for (let i = start; i < Math.min(start + 400, 2005); i++) batch.create(db.doc(`reports/bulk-${String(i).padStart(4, '0')}`), base);
+      await batch.commit();
+    }
+    await db.doc('reports/window-start').set({ ...base, createdAt: time(now - RETENTION), deleteAfter: time(now + DAY) });
+    await db.doc('reports/window-end').set({ ...base, createdAt: time(now), deleteAfter: time(now + RETENTION) });
+    await db.doc('reports/window-future').set({ ...base, createdAt: time(now + 1) });
+    await db.doc('reports/bulk-other').set({ ...base, ownerUid: 'other-user' });
+    const first = await backend.getOwnReports('bulk-user', { cursor: null, limit: 50 });
+    assert.equal(first.windowEnd - first.windowStart, RETENTION);
+    assert.equal(first.items[0]?.id, 'window-end');
+    assert.equal(first.items[1]?.id, 'bulk-2004');
+    assert.ok(first.nextCursor);
+    await assert.rejects(() => backend.getOwnReports('other-user', { cursor: first.nextCursor, limit: 50 }));
+    await assert.rejects(() => backend.getOwnReports('bulk-user', { cursor: first.nextCursor, limit: 49 }));
+    await assert.rejects(() => backend.getOwnReports('bulk-user', { cursor: 'bad', limit: 50 }));
+    const ids = first.items.map(item => item.id);
+    let cursor: string | null = first.nextCursor;
+    while (cursor) {
+      const page = await backend.getOwnReports('bulk-user', { cursor, limit: 50 });
+      assert.equal(page.windowEnd, first.windowEnd);
+      ids.push(...page.items.map(item => item.id)); cursor = page.nextCursor;
+    }
+    assert.equal(ids.length, 2006); assert.equal(new Set(ids).size, 2006);
+    assert.equal(ids.includes('window-start'), false); assert.equal(ids.includes('window-future'), false);
+    assert.equal(ids.includes('bulk-other'), false);
+    const details = await backend.getIncidentReports('bulk-user', { incidentId: 'bulk-incident', cursor: null });
+    assert.equal(details.items.length, 25); assert.ok(details.nextCursor);
+    const second = await backend.getIncidentReports('bulk-user', { incidentId: 'bulk-incident', cursor: details.nextCursor });
+    assert.equal(second.items.length, 25);
+    await assert.rejects(() => backend.getIncidentReports('bulk-user', { incidentId: 'another-incident', cursor: details.nextCursor }));
+    await assert.rejects(() => backend.getOwnReports('bulk-user', { cursor: details.nextCursor, limit: 25 }));
+    assert.equal('ownerUid' in first.items[0]!, false);
+    assert.equal(first.items[1]?.title, null);
+    const prior = now; now += 10 * 60_000;
+    await assert.rejects(() => backend.getOwnReports('bulk-user', { cursor: first.nextCursor, limit: 50 })); now = prior;
+  });
+  await t.test('private account derives from trusted identity and migration planner never revives expired records', () => {
+    assert.deepEqual(backend.getOwnAccount({ name: 'Teste', email: 'test@example.invalid' }), { displayName: 'Teste', email: 'test@example.invalid', provider: 'google' });
+    const candidate = { reportId: 'synthetic', createdAt: now - DAY, deleteAfter: now + 13 * DAY, deletionState: 'retained', uploadId: 'synthetic-upload', photoAvailable: true, cleanupPending: false };
+    assert.equal(planRetention([candidate], now)[0]?.action, 'propose');
+    assert.equal(planRetention([{ ...candidate, deleteAfter: now - 1 }], now)[0]?.reason, 'already-expired');
+    assert.equal(planRetention([{ ...candidate, cleanupPending: true }], now)[0]?.reason, 'deletion-in-progress');
+    assert.equal(planRetention([{ ...candidate, photoAvailable: false }], now)[0]?.reason, 'photo-unavailable');
+  });
+
+  await t.test('cleanup replaces expired representative title and preserves retained report/photo', async () => {
+    const olderPhoto = await photo('cleanup-user');
+    const older = await backend.createReport('cleanup-user', { title: 'Título anterior', idempotencyKey: 'cleanup-title-001', description: 'Relato anterior', categoryId: 'flood', photoUploadId: olderPhoto.uploadId, location: center });
+    const newerPhoto = await photo('cleanup-user');
+    const newer = await backend.createReport('cleanup-user', { title: 'Título novo', idempotencyKey: 'cleanup-title-002', description: 'Relato novo', categoryId: 'flood', photoUploadId: newerPhoto.uploadId, location: center });
+    assert.equal(older.incidentId, newer.incidentId);
+    assert.equal((await db.doc(`incidents/${newer.incidentId}`).get()).get('titleReportId'), newer.id);
+    // Synthetic expiry forces representative replacement while the older report remains retained.
+    await db.doc(`reports/${newer.id}`).update({ deleteAfter: time(now - 1) });
+    await backend.cleanup();
+    const incident = await db.doc(`incidents/${older.incidentId}`).get();
+    assert.equal(incident.get('title'), older.title); assert.equal(incident.get('titleReportId'), older.id);
+    assert.equal((await db.doc(`reports/${older.id}`).get()).exists, true);
+    assert.equal(fixture.objects.has(older.photo.storagePath), true);
+    assert.equal((await db.doc(`reports/${newer.id}`).get()).exists, false);
+  });
+  await t.test('HTTP private account ignores forged client identity and uses verified claims', async () => {
+    const signup = await fetch('http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1/accounts:signUp?key=emulator-only', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: `claims-${now}@example.invalid`, password: 'test-password-123', returnSecureToken: true }) });
+    const identity = await signup.json() as { idToken: string };
+    const response = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${identity.idToken}` }, body: JSON.stringify({ operation: 'getOwnAccount', input: { email: 'forged@example.invalid', name: 'Forged' } }) });
+    const value = await response.json() as { ok: boolean; value: { email: string; displayName: string | null } };
+    assert.equal(value.ok, true); assert.equal(value.value.email, `claims-${now}@example.invalid`); assert.equal(value.value.displayName, null);
+  });
+
+  await t.test('feed hides expired representative title before cleanup while untitled group stays active', async () => {
+    const upload = await photo('logical-title-user');
+    const titled = await backend.createReport('logical-title-user', { title: 'Título vencido', idempotencyKey: 'logical-title-001', description: 'Relato sintético', categoryId: 'flood', photoUploadId: upload.uploadId, location: center });
+    const untitled = await report('logical-title-002', center, 'flood', 'logical-title-user');
+    assert.equal(untitled.incidentId, titled.incidentId);
+    await db.doc(`reports/${titled.id}`).update({ createdAt: time(now - RETENTION), deleteAfter: time(now) });
+    await db.doc(`incidents/${titled.incidentId}`).update({ title: 'Título vencido', titleReportId: titled.id, titleCreatedAt: time(now - RETENTION), titleDeleteAfter: time(now) });
+    const entry = (await backend.getFeed('logical-title-user', feed)).items.find(item => item.id === titled.incidentId);
+    assert.ok(entry); assert.equal(entry.title, null); assert.ok('state' in entry); assert.equal(entry.state, 'active');
+    assert.equal((await db.doc(`reports/${titled.id}`).get()).exists, true);
+  });
+
+  await t.test('HTTP publication persists once and can be read with its private photo from the feed', async () => {
+    const signup = await fetch('http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1/accounts:signUp?key=emulator-only', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ returnSecureToken: true }),
+    });
+    assert.equal(signup.status, 200);
+    const { idToken, localId } = await signup.json() as { idToken: string; localId: string };
+    const Authorization = `Bearer ${idToken}`;
+    const call = (operation: string, input: unknown) => fetch(endpoint, {
+      method: 'POST', headers: { Authorization, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ operation, input }),
+    });
+    async function value<T>(operation: string, input: unknown): Promise<T> {
+      const response = await call(operation, input);
+      const result = await response.json() as { ok: boolean; value: T };
+      assert.equal(response.status, 200, JSON.stringify(result));
+      assert.equal(result.ok, true);
+      return result.value;
+    }
+    const { uploadId, stagingPath } = await value<{ uploadId: string; stagingPath: string }>('reservePhoto', { purpose: 'report' });
+    const uploaded = await fetch(endpoint + '/upload?path=' + encodeURIComponent(stagingPath), {
+      method: 'POST', headers: { Authorization, 'Content-Type': 'image/jpeg' }, body: new Uint8Array(jpeg),
+    });
+    assert.equal(uploaded.status, 200);
+    await value('completePhoto', { uploadId });
+    const input = { title: 'Ocorrência QA', description: 'Publicação HTTP de teste', idempotencyKey: 'http-publication-e2e',
+      categoryId: 'flood', location: center, photoUploadId: uploadId };
+    const publication = await value<Awaited<ReturnType<Backend['createReport']>>>('createReport', input);
+    assert.deepEqual(await value('createReport', input), publication);
+    const stored = await db.doc(`reports/${publication.id}`).get();
+    assert.equal(stored.get('ownerUid'), localId);
+    assert.equal(stored.get('title'), input.title);
+    assert.equal(stored.get('regionId'), 'test-region');
+    assert.deepEqual(stored.get('location'), center);
+    assert.equal((await db.collection('reports').where('ownerUid', '==', localId).get()).size, 1);
+    const page = await value<Awaited<ReturnType<Backend['getFeed']>>>('getFeed', feed);
+    assert.ok(page.items.some(item => item.id === publication.incidentId));
+    const details = await value<Awaited<ReturnType<Backend['getIncidentReports']>>>('getIncidentReports', { incidentId: publication.incidentId, cursor: null });
+    assert.ok(details.items.some(item => item.id === publication.id));
+    const response = await call('readPhoto', { storagePath: publication.photo.storagePath });
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get('content-type'), 'image/jpeg');
+    assert.ok((await response.arrayBuffer()).byteLength > 0);
   });
 });

@@ -29,6 +29,13 @@ export interface PublicProfile {
   readonly photo: PhotoReference | null;
 }
 
+/** Private view of the authenticated account; never included in public feeds. */
+export interface OwnAccount {
+  readonly displayName: string | null;
+  readonly email: string | null;
+  readonly provider: 'google';
+}
+
 export interface PrivateAccount {
   readonly uid: string;
   readonly publicProfileId: string;
@@ -66,6 +73,8 @@ export interface Region {
 
 /** Every report is retained independently of its incident grouping. */
 export interface Report {
+  /** Null for legacy publications without a title. */
+  readonly title: string | null;
   readonly id: string;
   readonly publicProfileId: string;
   readonly incidentId: string;
@@ -81,6 +90,8 @@ export interface Report {
 }
 
 export interface Incident {
+  /** Most recent retained titled report; null when no title is available. */
+  readonly title: string | null;
   readonly id: string;
   readonly categoryId: CategoryId;
   readonly location: Coordinates;

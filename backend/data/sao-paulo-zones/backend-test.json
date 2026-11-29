@@ -1,0 +1,50 @@
+{
+  "backendGetRegions": "pass",
+  "interiorSubprefectureTests": 32,
+  "coordinateRoundTrips": 5,
+  "importPlanTests": 5,
+  "outsidePointRejected": true,
+  "sharedBoundary": {
+    "point": {
+      "latitude": -23.567202393911103,
+      "longitude": -46.60393345602844
+    },
+    "matches": [
+      "zona-sul",
+      "zona-leste",
+      "zona-central"
+    ]
+  },
+  "coverage": {
+    "normalizedAdministrativeMissing": 0,
+    "normalizedAdministrativeOutside": 0,
+    "municipalityMissing": 3.157724353196633,
+    "municipalityOutside": 0.013240680848843394,
+    "municipalityArea": 1526226563.6516058,
+    "unionArea": 1526226560.5075543,
+    "repairAdded": 13.162206407473251,
+    "repairRemoved": 0.01791916578174589
+  },
+  "documentSizes": [
+    {
+      "id": "zona-sul",
+      "bytes": 650563
+    },
+    {
+      "id": "zona-leste",
+      "bytes": 440455
+    },
+    {
+      "id": "zona-oeste",
+      "bytes": 221633
+    },
+    {
+      "id": "zona-norte",
+      "bytes": 388664
+    },
+    {
+      "id": "zona-central",
+      "bytes": 131248
+    }
+  ]
+}

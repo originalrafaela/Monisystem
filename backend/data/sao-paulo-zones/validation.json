@@ -1,0 +1,182 @@
+{
+  "checks": [
+    {
+      "id": "zona-sul",
+      "rings": 1,
+      "points": 9708,
+      "firestoreBytes": 650563,
+      "valid": true
+    },
+    {
+      "id": "zona-leste",
+      "rings": 1,
+      "points": 6572,
+      "firestoreBytes": 440455,
+      "valid": true
+    },
+    {
+      "id": "zona-oeste",
+      "rings": 1,
+      "points": 3306,
+      "firestoreBytes": 221633,
+      "valid": true
+    },
+    {
+      "id": "zona-norte",
+      "rings": 1,
+      "points": 5799,
+      "firestoreBytes": 388664,
+      "valid": true
+    },
+    {
+      "id": "zona-central",
+      "rings": 1,
+      "points": 1957,
+      "firestoreBytes": 131248,
+      "valid": true
+    }
+  ],
+  "overlaps": [
+    {
+      "pair": [
+        "zona-sul",
+        "zona-leste"
+      ],
+      "squareMeters": 0
+    },
+    {
+      "pair": [
+        "zona-sul",
+        "zona-oeste"
+      ],
+      "squareMeters": 0
+    },
+    {
+      "pair": [
+        "zona-sul",
+        "zona-norte"
+      ],
+      "squareMeters": 0
+    },
+    {
+      "pair": [
+        "zona-sul",
+        "zona-central"
+      ],
+      "squareMeters": 0
+    },
+    {
+      "pair": [
+        "zona-leste",
+        "zona-oeste"
+      ],
+      "squareMeters": 0
+    },
+    {
+      "pair": [
+        "zona-leste",
+        "zona-norte"
+      ],
+      "squareMeters": 0
+    },
+    {
+      "pair": [
+        "zona-leste",
+        "zona-central"
+      ],
+      "squareMeters": 0
+    },
+    {
+      "pair": [
+        "zona-oeste",
+        "zona-norte"
+      ],
+      "squareMeters": 0
+    },
+    {
+      "pair": [
+        "zona-oeste",
+        "zona-central"
+      ],
+      "squareMeters": 0
+    },
+    {
+      "pair": [
+        "zona-norte",
+        "zona-central"
+      ],
+      "squareMeters": 0
+    }
+  ],
+  "coverage": {
+    "normalizedAdministrativeMissing": 0,
+    "normalizedAdministrativeOutside": 0,
+    "municipalityMissing": 3.157724353196633,
+    "municipalityOutside": 0.013240680848843394,
+    "municipalityArea": 1526226563.6516058,
+    "unionArea": 1526226560.5075543,
+    "repairAdded": 13.162206407473251,
+    "repairRemoved": 0.01791916578174589
+  },
+  "operations": [
+    [
+      "source-subprefeituras-native.geojson",
+      "-snap",
+      "interval=0.01",
+      "-clean",
+      "gap-width=1",
+      "-o",
+      "format=geojson",
+      "force",
+      "normalized-native.geojson"
+    ],
+    [
+      "normalized-native.geojson",
+      "-proj",
+      "wgs84",
+      "from=epsg:31983",
+      "-o",
+      "format=geojson",
+      "force",
+      "normalized-subprefeituras.geojson"
+    ],
+    [
+      "normalized-native.geojson",
+      "-dissolve",
+      "nm_regiao_05",
+      "-proj",
+      "wgs84",
+      "from=epsg:31983",
+      "-o",
+      "format=geojson",
+      "force",
+      "zones.geojson"
+    ],
+    [
+      "source-municipality-native.geojson",
+      "-proj",
+      "wgs84",
+      "from=epsg:31983",
+      "-o",
+      "format=geojson",
+      "force",
+      "municipality.geojson"
+    ],
+    [
+      "source-subprefeituras-native.geojson",
+      "-dissolve",
+      "nm_regiao_05",
+      "-proj",
+      "wgs84",
+      "from=epsg:31983",
+      "-o",
+      "format=geojson",
+      "force",
+      "original-zones.geojson"
+    ]
+  ],
+  "numericalAreaToleranceSquareMeters": 0.0001,
+  "municipalCrossLayerToleranceSquareMeters": 5,
+  "importCompatible": true,
+  "caveat": "Municipal reference and subprefecture layers differ slightly: exact equality to both is not claimed. Shared boundary points remain ambiguous in current backend."
+}

@@ -165,7 +165,7 @@ test('emulated complete backend flow and access controls', async t => {
     await assert.rejects(() => backend.registerOwnDevice('alice', { id: 'eleventh', pushToken: 'synthetic-token', platform: 'android', updatedAt: now }));
     await backend.unregisterOwnDevice('alice', { deviceId: 'android-test' });
   });
-  await t.test('logical alert expiry preserves history; 14 days excludes reports and photo without cleanup', async () => {
+  await t.test('logical alert expiry preserves history; 15 days excludes reports and photo without cleanup', async () => {
     const publication = await report('retention-report');
     now += DAY + 1;
     assert.equal((await backend.getFeed('alice', feed)).items.length, 0);

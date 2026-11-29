@@ -1,0 +1,8 @@
+{
+  "src/app/_layout.tsx": "0860f215ca1a79b8d3f16198231633901262619ff8b649048151ecd8852fcf9a",
+  "src/components/BrandHomeLink.tsx": "c8f37d200ace54d77e8d62052177925fb3439be8661ef24e8efa8b8723434f24",
+  "src/components/Screen.tsx": "3cb11fff4523b1f8558a6b48d5dd3fe20a12eff2238392dd9faf189b3de2f61b",
+  "src/components/BrandLogo.tsx": "1e16a76bca6fef01f5f39fe283926cc05ff85dd07afebed2122bc782af3589d7",
+  "qa/header.test.cjs": "cff8583d46d3997d6f77d81d154ae3e1672cb091d842de7d5a4990562ba19c6f",
+  "qa/brand-navigation.test.cjs": "2179782e0384727e73ebb0467ae4be8139d766e406d5fbf5683ebc9644f4df58"
+}

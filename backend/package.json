@@ -15,7 +15,8 @@
     "cleanup:local": "npm run build && node dist/backend/src/cleanup.js",
     "start": "node dist/backend/src/server.js",
     "cleanup": "npm run build && node dist/backend/src/cleanup.js",
-    "test:render": "npm run build && firebase emulators:exec --config firebase.render-tests.json --project demo-monisystem --only auth,firestore \"node dist/backend/tests/render-integration.test.js\""
+    "test:render": "npm run build && firebase emulators:exec --config firebase.render-tests.json --project demo-monisystem --only auth,firestore \"node dist/backend/tests/render-integration.test.js\"",
+    "retention:dry-run": "npm run build && node dist/backend/src/retention-dry-run.js"
   },
   "dependencies": {
     "firebase-admin": "^14.5.0",

@@ -1,3 +1,4 @@
+import { LoginError, loginError } from './login-error';
 import type { AuthDriver } from './index';
 
 /** Small ports allow race/error tests without loading Android native modules in Node. */
@@ -12,9 +13,12 @@ export interface NativeAuthBindings {
 export function createNativeAuthDriver(bindings: NativeAuthBindings): AuthDriver {
   return {
     async signInWithGoogle() {
-      const token = await bindings.googleSignIn();
-      if (!token) throw new Error('Login Google cancelado.');
-      await bindings.firebaseSignIn(token);
+      let token: string | null;
+      try { token = await bindings.googleSignIn(); }
+      catch (error) { throw loginError('google', error); }
+      if (!token) throw new LoginError('google', 'cancelled', 'Login Google cancelado.');
+      try { await bindings.firebaseSignIn(token); }
+      catch (error) { throw loginError('firebase', error); }
     },
     async signOut() {
       // End the Firebase session even if clearing Google's account selection fails.

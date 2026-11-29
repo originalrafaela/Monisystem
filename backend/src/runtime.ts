@@ -25,7 +25,7 @@ export async function createProductionRuntime(env: NodeJS.ProcessEnv = process.e
   });
   return { backend, verifyToken: async (token: string) => {
     const decoded = await getAuth(app).verifyIdToken(token, true);
-    return { uid: decoded.uid, ...(typeof decoded.name === 'string' ? { name: decoded.name } : {}) };
+    return { uid: decoded.uid, ...(typeof decoded.name === 'string' ? { name: decoded.name } : {}), ...(typeof decoded.email === 'string' ? { email: decoded.email } : {}) };
   } };
 }
 

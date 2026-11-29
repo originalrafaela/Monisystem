@@ -1,0 +1,20 @@
+{
+  "source": "IBGE — Malha Municipal Digital 2025, São Paulo",
+  "sourceUrl": "https://geoftp.ibge.gov.br/organizacao_do_territorio/malhas_territoriais/malhas_municipais/municipio_2025/UFs/SP/SP_Municipios_2025.zip",
+  "sourceZipSha256": "3ea8041f69e10e68045ff1275616f01673d94019d8105a00212354b80a067c3c",
+  "membershipSource": "https://www.al.sp.gov.br/repositorio/legislacao/lei.complementar/2011/lei.complementar-1139-16.06.2011.html",
+  "crs": "SIRGAS 2000, EPSG:4674, degrees; no epoch/datum transformation",
+  "conversion": "mapshaper 0.7.101; shared topology; Ramer-Douglas-Peucker interval=1 metre, keep-shapes, default intersection repair; no decimal rounding",
+  "topologyAnalysis": "@turf/turf 7.4.0; intersection area for all bbox-overlapping pairs",
+  "downloadDate": "2026-11-11",
+  "productionImported": false,
+  "artifactSha256": {
+    "municipalities.json": "778b894c3a8ddaa7884a88d04542ba0209c635f23a75a86975006795f782028e",
+    "regions.json": "936556dcb0abee5fe0fac2b145f24ac4cee5408bc2b72b4ece05cd54cc264017",
+    "municipalities.geojson": "060bab4544bfeb61d84a7f735bdef5d1a7c6825d43461f0272c954e03dc0b1d3",
+    "original.geojson": "d3fc9e6a57784d570f4c1af398ef858c2a6286871ca847ea09407ac451b4518c",
+    "validation.json": "b302502a2307160f310f7179f49a57c359bdd88e7361830705492bbbd6ca0b2e",
+    "backend-test.json": "174135e43dadd94e9777eea53b4d0918456351ef60489afb3c368b5e87749f5a",
+    "geometry-quality.json": "87506138ce95e2b585cc3394112157ebaace250a180e5186e0891f1939ce6563"
+  }
+}

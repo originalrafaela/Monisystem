@@ -1,0 +1,10 @@
+{
+  "src/app/index.tsx": "7aab58f730e25b52196a9b2b85d423d1f8db1370071026486c20f9fd0cd66975",
+  "src/components/Screen.tsx": "b765a6ad28a7006feeaa291f92a31463c26bdfefec57ef8bf9982c95001edefe",
+  "src/components/LoginArtwork.tsx": "cef3cf4bb1feaa5db3879ce3f7519a479c537dad197f786a2984fbb87b75a62c",
+  "src/components/login-artwork-layout.ts": "456a480b1d6b2f130df69915bbbb6ad28b2d4ce8db72bd1f772ce3954995645d",
+  "download.png": "1a8431724a614749fa486b09f61e03daa00a8bc0af64827f0a8f1300cd2c802e",
+  "logo-aps.png": "e965f98569d5624dc8cb9feb45937ccf3612e06eaee6169954813177afe3b29d",
+  "qa/screen-harness.cjs": "5edb4e1e88f3952d251e1adc10c50531ddfc05fd28869d64186706a68c52614a",
+  "qa/login-artwork.test.cjs": "6525f2a48fde4a26370b7f65df12926acb37516b42d9ecd381c497379727e7d9"
+}

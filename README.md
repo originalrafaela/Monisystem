@@ -12,11 +12,11 @@ Free e API Node.js no Render Free. Migração e resultados em
 [infraestrutura gratuita](docs/free-infrastructure.md) e [QA](qa/migration.md).
 Configuração ausente bloqueia o fluxo real; demonstração exige seleção explícita.
 
-A migração passou em TypeScript, ESLint e 63 testes rápidos com Node 22.23.0.
-A integração Node HTTP com Auth/Firestore emulados e Storage privado simulado
-passou em 14 subcenários. Resultados anteriores constam nos relatórios históricos.
-Esses resultados não homologam o Android real: faltam configuração Firebase/OAuth,
-development build, dispositivo e teste completo incluindo reabertura. A triagem dos audits também permanece pendente.
+A validação local usou Node.js 22. A integração HTTP passou em 21 cenários com
+Auth e Firestore emulados e uma implementação de teste do Storage privado.
+O cenário de publicação confere foto, documento, reenvio sem duplicata e leitura
+no feed. A validação em celular e nos serviços hospedados segue pendente. Nesta
+rodada o health check do Render excedeu o tempo limite em duas consultas.
 
 Consulte [validação QA](qa/continuous.md), [backend](docs/backend-validation.md)
 e [configuração Android](docs/mobile-configuration.md).
@@ -31,7 +31,7 @@ JDK compatível com o Gradle gerado pelo Expo. O arquivo `.nvmrc` seleciona Node
 ```bash
 nvm install
 nvm use
-npm install
+npm ci
 npm run check:structure
 npm run check
 npx expo install --check
@@ -57,6 +57,29 @@ Após instalado, o desenvolvimento pode usar `npx expo start --dev-client`.
 O projeto usa Expo Router com entrada `expo-router/entry` e rotas em `src/app`.
 O identificador Android provisório é `com.monisystem.app`; confirme sua titularidade
 antes de registrar OAuth/Firebase ou distribuir o aplicativo.
+
+No Windows, instale Node.js 22 LTS, JDK 21 e Android Studio com Android SDK 36,
+Platform-Tools e Android Emulator. Crie um dispositivo virtual com imagem
+**Google Play** no Device Manager e confira sua inicialização com `adb devices`.
+Em PowerShell, rode `npm ci` e `Copy-Item .env.example .env.local`. Coloque na
+raiz o `google-services.json` do app Android cadastrado no Firebase e rode
+`npm run android`. Consulte a [configuração Android](docs/mobile-configuration.md)
+para conferir o projeto, o cliente OAuth Web e os certificados do APK.
+
+O APK de teste com JavaScript embarcado pode ser gerado com
+`./gradlew.bat :app:assembleRelease` na pasta `android` após preparar o projeto
+nativo com as configurações acima. Mantenha o pacote `com.monisystem.app`,
+use o mesmo certificado de assinatura das instalações existentes e incremente
+`expo.android.versionCode` para distribuir atualizações. Se a pasta `android`
+já existir, sincronize a versão no `android/app/build.gradle`.
+O APK 0.1.1 usa a assinatura de teste do APK anterior para instalação direta
+e homologação. Para distribuir em loja, configure a assinatura de distribuição.
+
+Se o botão **Publicar** indicar que as categorias estão indisponíveis, toque em
+**Recarregar categorias**. Se a API não confirmar um envio, use **Confirmar envio
+anterior** na mesma tela para continuar com a mesma chave de publicação. Para
+homologar, confira o relato no Firestore, o incidente no feed com GPS dentro do
+raio de 5 km e a foto nos detalhes.
 
 ### Ambiente Linux da preparação
 

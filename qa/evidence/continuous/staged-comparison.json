@@ -1,0 +1,12 @@
+{
+  "candidateFiles": 76,
+  "differentFromWorkingTree": [
+    "backend/package-lock.json",
+    "backend/package.json",
+    "backend/src/backend.ts",
+    "qa/README.md",
+    "qa/matrix.md",
+    "qa/screen-harness.cjs",
+    "qa/screens.test.cjs"
+  ]
+}

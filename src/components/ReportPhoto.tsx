@@ -12,5 +12,5 @@ export function ReportPhoto({ photo }: { photo: PhotoReference }) {
     if (services) void services.resolvePhoto(photo.storagePath).then(value => { if (active) setUri(value); }).catch(() => { if (active) setFailed(true); });
     return () => { active = false; };
   }, [services, photo.storagePath]);
-  return uri && !failed ? <Image source={{ uri }} accessibilityLabel="Fotografia da ocorrência" style={{ width: '100%', height: 220, borderRadius: 12 }} resizeMode="cover" onError={() => setFailed(true)} /> : <View><Text style={ui.body}>{failed ? 'Fotografia indisponível no momento.' : 'Carregando fotografia…'}</Text></View>;
+  return uri && !failed ? <Image source={{ uri }} accessibilityLabel="Fotografia da ocorrência" style={ui.photo} resizeMode="cover" onError={() => setFailed(true)} /> : <View><Text style={ui.body}>{failed ? 'Fotografia indisponível no momento.' : 'Carregando fotografia…'}</Text></View>;
 }

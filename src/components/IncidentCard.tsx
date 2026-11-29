@@ -17,7 +17,7 @@ export function IncidentCard({ incident, center }: { incident: Incident; center?
   }, [services, incident.id, incident.updatedAt]);
   return <View style={ui.card}>
     <View style={ui.row}><Text style={[styles.badge, incident.state === 'expired' && styles.expiredBadge]}>{incident.state === 'active' ? '● Alerta ativo' : 'Alerta expirado'}</Text>{demo && <Text style={styles.detail}>SIMULADO</Text>}</View>
-    <Text accessibilityRole="header" style={ui.heading}>{categories.find(item => item.id === incident.categoryId)?.label ?? categoryLabels[incident.categoryId]}</Text>
+    <Text accessibilityRole="header" style={ui.heading}>{incident.title ?? `Ocorrência de ${categories.find(item => item.id === incident.categoryId)?.label ?? categoryLabels[incident.categoryId]}`}</Text>
     <Text style={ui.body}>{regions.find(item => item.id === incident.regionId)?.name ?? (demo ? demoRegions[incident.regionId] : incident.regionId)}</Text>
     {center && <Text style={styles.detail}>A aproximadamente {distance(center, incident.location).toFixed(1)} km de sua posição de consulta</Text>}
     {report && <><ReportPhoto photo={report.photo} /><Text style={ui.body}>{report.description}</Text></>}

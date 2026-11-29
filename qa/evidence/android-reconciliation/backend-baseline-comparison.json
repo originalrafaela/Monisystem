@@ -1,0 +1,24 @@
+{
+  "baseline": "qa/evidence/functional-increment/source-sha256.json",
+  "files": {
+    "backend/src/backend.ts": true,
+    "backend/src/cleanup.ts": true,
+    "backend/src/core.ts": true,
+    "backend/src/http.ts": true,
+    "backend/src/index.ts": true,
+    "backend/src/operations.ts": true,
+    "backend/src/persistence.ts": true,
+    "backend/src/retention-dry-run.ts": true,
+    "backend/src/retention-plan.ts": true,
+    "backend/src/runtime.ts": true,
+    "backend/src/server.ts": true,
+    "backend/src/startup.ts": true,
+    "backend/src/storage.ts": true,
+    "backend/tests/integration.test.ts": true,
+    "backend/tests/private-storage-fixture.ts": true,
+    "backend/tests/render-integration.test.ts": true,
+    "backend/tests/unit.test.ts": true,
+    "backend/firestore.indexes.json": true
+  },
+  "allUnchanged": true
+}

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { router } from 'expo-router';
 import { Text, View } from 'react-native';
-import { BrandLogo } from '../components/BrandLogo';
+import { LoginArtwork } from '../components/LoginArtwork';
 import { Button } from '../components/Button';
 import { DemoBanner } from '../components/DemoBanner';
 import { Screen } from '../components/Screen';
@@ -19,9 +19,10 @@ export default function HomeScreen() {
     catch (e) { setError(e instanceof Error ? e.message : 'Não foi possível entrar. Tente novamente.'); }
     finally { setBusy(false); }
   }
-  return <Screen><BrandLogo /><Text style={ui.title}>Monisystem</Text><Text style={ui.heading}>Sua cidade, nosso cuidado.</Text>{demo && <DemoBanner />}
-    <View style={ui.card}><Text style={ui.title}>Informação que conecta a comunidade.</Text><Text style={ui.body}>Acompanhe trânsito, alagamentos e infraestrutura. Compartilhe relatos para ajudar quem está por perto.</Text>
+  return <Screen compact><View style={{ gap: 8 }}><LoginArtwork /><Text style={[ui.body, { textAlign: 'center' }]}>Sua cidade, nosso cuidado.</Text></View>{demo && <DemoBanner />}
+    <View style={ui.card}>
     <Button title="Entrar com Google" disabled={loading || !services} loading={busy || loading} onPress={() => void login()} />
+    <Text style={ui.caption}>Acompanhe trânsito, alagamentos e infraestrutura. Compartilhe relatos para ajudar quem está por perto.</Text>
     {demo && <Button title={entered ? 'Continuar demonstração' : 'Explorar demonstração'} secondary onPress={() => { enter(); router.replace('/ocorrencias'); }} />}
     {!!configurationError && <Text accessibilityLiveRegion="polite" style={ui.notice}>{configurationError}</Text>}
     {!!error && <Text accessibilityLiveRegion="polite" style={ui.notice}>{error}</Text>}</View></Screen>;

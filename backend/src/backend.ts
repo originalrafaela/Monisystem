@@ -1,10 +1,11 @@
 import { randomUUID } from 'node:crypto';
-import { FieldValue, type Firestore, type DocumentData } from 'firebase-admin/firestore';
+import { FieldPath, FieldValue, type Firestore, type DocumentData } from 'firebase-admin/firestore';
 import type { PhotoBucket } from './storage';
 import { geohashForLocation, geohashQueryBounds } from 'geofire-common';
 import sharp from 'sharp';
 import { z } from 'zod';
 import type { Category, CategoryId, Region, Coordinates, UserPreferences, PhotoReference } from '../../src/domain/entities';
+import type { OwnReportsPage } from '../../src/services/contracts';
 import type { Page } from '../../src/types/result';
 import {
   coordinatesSchema, createReportSchema, feedSchema, preferencesSchema, categorySchema, idSchema,
@@ -39,6 +40,54 @@ export class Backend {
       tx.create(this.db.doc(`accounts/${uid}/preferences/main`), emptyPreferences);
       return { uid, publicProfileId };
     });
+  }
+
+  getOwnAccount(identity: { name?: string; email?: string }) {
+    return { displayName: identity.name ?? null, email: identity.email ?? null, provider: 'google' as const };
+  }
+
+  async getOwnReports(uid: string, raw: unknown): Promise<OwnReportsPage> {
+    return this.scopedReports(uid, raw);
+  }
+
+  private async scopedReports(uid: string, raw: unknown, incidentId?: string): Promise<OwnReportsPage> {
+    const input = z.object({ cursor: z.string().uuid().nullable(), limit: z.number().int().min(1).max(50).default(20) }).strict().parse(raw);
+    const now = this.now();
+    let windowEnd = now;
+    let position: { createdAt: number; id: string } | null = null;
+    if (input.cursor) {
+      const cursor = await this.db.doc(`ownReportCursors/${input.cursor}`).get();
+      requireThat(cursor.exists && cursor.get('ownerUid') === uid && millis(cursor.get('deleteAfter')) > now
+        && cursor.get('limit') === input.limit && cursor.get('incidentId') === (incidentId ?? null), 'invalid-input', 'Cursor expirado ou incompatível.');
+      windowEnd = millis(cursor.get('windowEnd'));
+      position = { createdAt: millis(cursor.get('lastCreatedAt')), id: cursor.get('lastId') };
+    }
+    const windowStart = windowEnd - RETENTION;
+    const items: ReturnType<typeof reportDto>[] = [];
+    let exhausted = false;
+    while (items.length <= input.limit && !exhausted) {
+      let query = this.db.collection('reports').where(incidentId ? 'incidentId' : 'ownerUid', '==', incidentId ?? uid)
+        .where('createdAt', '>', time(windowStart)).where('createdAt', '<=', time(windowEnd))
+        .orderBy('createdAt', 'desc').orderBy(FieldPath.documentId(), 'desc').limit(input.limit + 1);
+      if (position) query = query.startAfter(time(position.createdAt), position.id);
+      const batch = await query.get();
+      exhausted = batch.size < input.limit + 1;
+      for (const doc of batch.docs) {
+        position = { createdAt: millis(doc.get('createdAt')), id: doc.id };
+        if (doc.get('deletionState') === 'retained' && millis(doc.get('deleteAfter')) > now) items.push(reportDto(doc.id, doc.data()));
+        if (items.length > input.limit) break;
+      }
+    }
+    let nextCursor: string | null = null;
+    if (items.length > input.limit) {
+      items.pop();
+      const last = items[items.length - 1]!;
+      nextCursor = randomUUID();
+      await this.db.doc(`ownReportCursors/${nextCursor}`).create({ ownerUid: uid, incidentId: incidentId ?? null, limit: input.limit,
+        windowEnd: time(windowEnd), lastCreatedAt: time(last.createdAt), lastId: last.id,
+        deleteAfter: time(now + 10 * 60_000) });
+    }
+    return { items, nextCursor, windowStart, windowEnd };
   }
 
   async getOwnProfile(uid: string) {
@@ -266,10 +315,13 @@ export class Backend {
         title: input.title ?? null, description: input.description, categoryId: input.categoryId, photo: upload.get('photo'), location: input.location,
         geohash, regionId, ownerUid: uid, uploadId: upload.id,
         createdAt: time(now), alertExpiresAt: time(alertExpiresAt), deleteAfter: time(deleteAfter), deletionState: 'retained' });
-      if (selected) tx.update(target, { reportCount: FieldValue.increment(1), updatedAt: time(now),
+      const titleFields = input.title && (!selected?.get('titleCreatedAt') || now > millis(selected.get('titleCreatedAt'))
+        || (now === millis(selected.get('titleCreatedAt')) && reportRef.id > selected.get('titleReportId')))
+        ? { title: input.title, titleReportId: reportRef.id, titleCreatedAt: time(now), titleDeleteAfter: time(deleteAfter) } : {};
+      if (selected) tx.update(target, { ...titleFields, reportCount: FieldValue.increment(1), updatedAt: time(now),
         alertExpiresAt: time(Math.max(millis(selected.get('alertExpiresAt')), alertExpiresAt)),
         deleteAfter: time(Math.max(millis(selected.get('deleteAfter')), deleteAfter)) });
-      else tx.create(target, { categoryId: input.categoryId, location: input.location, geohash, regionId,
+      else tx.create(target, { title: null, titleReportId: null, titleCreatedAt: null, titleDeleteAfter: null, ...titleFields, categoryId: input.categoryId, location: input.location, geohash, regionId,
         reportCount: 1, createdAt: time(now), updatedAt: time(now), alertExpiresAt: time(alertExpiresAt), deleteAfter: time(deleteAfter) });
       tx.update(uploadRef, { status: 'linked', reportId: reportRef.id, expiresAt: time(deleteAfter) });
       tx.create(operationRef, { ownerUid: uid, fingerprint, reportId: reportRef.id, deleteAfter: time(deleteAfter) });
@@ -313,8 +365,8 @@ export class Backend {
 
   async getIncidentReports(uid: string, raw: unknown) {
     const query = z.object({ incidentId: idSchema, cursor: z.string().max(1024).nullable() }).strict().parse(raw);
-    return this.reportPage(uid, { type: 'incident', incidentId: query.incidentId }, query.cursor,
-      this.db.collection('reports').where('incidentId', '==', query.incidentId).orderBy('createdAt', 'desc'));
+    const page = await this.scopedReports(uid, { cursor: query.cursor, limit: 25 }, query.incidentId);
+    return { items: page.items, nextCursor: page.nextCursor };
   }
   async getRegionalHistory(uid: string, raw: unknown) {
     const query = z.object({ regionId: idSchema, categoryIds: z.array(categorySchema).max(7), cursor: z.string().max(1024).nullable() }).strict().parse(raw);
@@ -426,6 +478,12 @@ export class Backend {
     return count;
   }
 
+  private representativeTitle(reports: FirebaseFirestore.QueryDocumentSnapshot[]) {
+    const latest = reports.filter(doc => typeof doc.get('title') === 'string' && doc.get('title').trim())
+      .sort((a, b) => millis(b.get('createdAt')) - millis(a.get('createdAt')) || (a.id < b.id ? 1 : a.id > b.id ? -1 : 0))[0];
+    return { title: latest?.get('title') ?? null, titleReportId: latest?.id ?? null, titleCreatedAt: latest?.get('createdAt') ?? null, titleDeleteAfter: latest?.get('deleteAfter') ?? null };
+  }
+
   /** Explicit local runner; no scheduler or TTL infrastructure is provisioned. */
   async cleanup(): Promise<{ reports: number; uploads: number }> {
     const now = this.now(); let reports = 0; let uploads = 0;
@@ -461,7 +519,7 @@ export class Backend {
         if (gateRef) tx.set(gateRef, { version: (gate?.get('version') ?? 0) + 1 });
         tx.delete(reportRef); tx.delete(uploadRef); tx.delete(job.ref);
         if (!retained.length) tx.delete(incidentRef);
-        else tx.update(incidentRef, { reportCount: retained.length, updatedAt: time(now),
+        else tx.update(incidentRef, { ...this.representativeTitle(retained), reportCount: retained.length, updatedAt: time(now),
           alertExpiresAt: time(Math.max(...retained.map(doc => millis(doc.get('alertExpiresAt'))))),
           deleteAfter: time(Math.max(...retained.map(doc => millis(doc.get('deleteAfter'))))) });
       });
@@ -481,7 +539,7 @@ export class Backend {
       await this.bucket.file(claimed.processedPath).delete({ ignoreNotFound: true });
       await item.ref.delete(); uploads++;
     }
-    for (const collection of ['operations', 'querySessions', 'regionalMetrics', 'notificationJobs', 'uploadQuotas']) {
+    for (const collection of ['ownReportCursors', 'operations', 'querySessions', 'regionalMetrics', 'notificationJobs', 'uploadQuotas']) {
       const docs = await this.db.collection(collection).where('deleteAfter', '<=', time(now)).limit(100).get();
       if (docs.size) { const batch = this.db.batch(); docs.docs.forEach(doc => batch.delete(doc.ref)); await batch.commit(); }
     }

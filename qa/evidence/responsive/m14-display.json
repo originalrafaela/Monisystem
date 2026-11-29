@@ -1,0 +1,10 @@
+{
+  "device": "Samsung SM-M146B",
+  "android": "15 (reported by device portal)",
+  "physicalPixels": [1080, 2408],
+  "densityDpi": 450,
+  "fontScale": 1.1,
+  "approximateDisplayDp": [384, 856.18],
+  "method": "Read-only ADB wm size, wm density, settings get system font_scale",
+  "note": "Display metadata only. No updated build was installed or visually approved on this phone."
+}

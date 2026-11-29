@@ -1,7 +1,7 @@
 import type { CategoryId, Coordinates, Report } from '../domain/entities';
 import type { PhotoService, ReportService, CreateReportInput } from '../services/contracts';
 export interface PublicationDraft {
-  readonly photoUri: string; readonly description: string;
+  readonly photoUri: string; readonly title: string; readonly description: string;
   readonly categoryId: CategoryId; readonly location: Coordinates;
 }
 /** Retains the exact input after a possibly committed request; retries cannot duplicate it. */
@@ -19,12 +19,13 @@ export class PublicationAttempt {
   }
   private async send(draft: PublicationDraft): Promise<Report> {
     if (!this.input) {
+      if (draft.title.trim().length < 3 || draft.title.trim().length > 120) throw new Error('Informe um nome de 3 a 120 caracteres.');
       if (!this.uploadId) {
         const upload = await this.photos.upload({ localUri: draft.photoUri, purpose: 'report' });
         if (!upload.ok) throw new Error(upload.error.message);
         this.uploadId = upload.value.uploadId;
       }
-      this.input = { idempotencyKey: this.key, description: draft.description.trim(), categoryId: draft.categoryId, photoUploadId: this.uploadId, location: { ...draft.location } };
+      this.input = { title: draft.title.trim(), idempotencyKey: this.key, description: draft.description.trim(), categoryId: draft.categoryId, photoUploadId: this.uploadId, location: { ...draft.location } };
     }
     const result = await this.reports.create(this.input);
     if (!result.ok) {
@@ -35,6 +36,9 @@ export class PublicationAttempt {
         if (abandoned) { try { await this.photos.discard(abandoned); } catch { /* Server retention cleans abandoned reservations. */ } }
       }
       throw new Error(result.error.message);
+    }
+    if (typeof result.value?.id !== 'string' || !result.value.id.trim()) {
+      throw new Error('O servidor não confirmou o identificador da publicação.');
     }
     this.uploadId = null; this.input = null;
     this.key = `mobile-${Date.now()}-${Math.random().toString(36).slice(2)}`;

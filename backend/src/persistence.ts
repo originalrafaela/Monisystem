@@ -1,3 +1,4 @@
+import { RETENTION } from './core';
 import { Timestamp, type DocumentData } from 'firebase-admin/firestore';
 import type { Incident, Report, PublicProfile, PhotoReference, RegionalMetric } from '../../src/domain/entities';
 
@@ -14,7 +15,7 @@ export function profileDto(id: string, data: DocumentData): PublicProfile {
 }
 export function reportDto(id: string, data: DocumentData): Report {
   return {
-    id, publicProfileId: data.publicProfileId, incidentId: data.incidentId, description: data.description,
+    id, title: data.title ?? null, publicProfileId: data.publicProfileId, incidentId: data.incidentId, description: data.description,
     categoryId: data.categoryId, photo: photo(data.photo), location: data.location,
     geohash: data.geohash, regionId: data.regionId, createdAt: millis(data.createdAt),
     alertExpiresAt: millis(data.alertExpiresAt), deleteAfter: millis(data.deleteAfter),
@@ -22,7 +23,8 @@ export function reportDto(id: string, data: DocumentData): Report {
 }
 export function incidentDto(id: string, data: DocumentData, now: number): Incident {
   return {
-    id, categoryId: data.categoryId, location: data.location, geohash: data.geohash, regionId: data.regionId,
+    id, title: data.titleCreatedAt instanceof Timestamp && millis(data.titleCreatedAt) + RETENTION > now
+      && (!(data.titleDeleteAfter instanceof Timestamp) || millis(data.titleDeleteAfter) > now) ? data.title ?? null : null, categoryId: data.categoryId, location: data.location, geohash: data.geohash, regionId: data.regionId,
     state: millis(data.alertExpiresAt) > now ? 'active' : 'expired', reportCount: data.reportCount,
     createdAt: millis(data.createdAt), updatedAt: millis(data.updatedAt),
     alertExpiresAt: millis(data.alertExpiresAt), deleteAfter: millis(data.deleteAfter),

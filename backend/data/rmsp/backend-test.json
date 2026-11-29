@@ -1,0 +1,22 @@
+{
+  "importPlanTests": 5,
+  "backendGetRegions": "pass",
+  "municipalityRepresentatives": 39,
+  "sharedBoundary": {
+    "point": {
+      "latitude": -23.4010549,
+      "longitude": -46.8229729
+    },
+    "pair": [
+      "caieiras",
+      "cajamar"
+    ],
+    "matches": [
+      "caieiras",
+      "cajamar",
+      "sao-paulo"
+    ]
+  },
+  "positiveAreaOverlapPairs": 0,
+  "sourceCoordinates": "IBGE real geometry; no synthetic points"
+}

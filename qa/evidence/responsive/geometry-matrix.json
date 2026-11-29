@@ -1,0 +1,798 @@
+{
+  "method": "RN Yoga geometry; synthetic text measurement; NOT native visual approval",
+  "results": [
+    {
+      "widthDp": 240,
+      "heightDp": 320,
+      "fontScale": 1,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 1434,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 80,
+        "tabBarHeight": 88
+      }
+    },
+    {
+      "widthDp": 240,
+      "heightDp": 320,
+      "fontScale": 1.3,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 1921,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 80,
+        "tabBarHeight": 88
+      }
+    },
+    {
+      "widthDp": 240,
+      "heightDp": 320,
+      "fontScale": 2,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 3547,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 88,
+        "tabBarHeight": 94
+      }
+    },
+    {
+      "widthDp": 240,
+      "heightDp": 320,
+      "fontScale": 3,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 7239,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 112,
+        "tabBarHeight": 110
+      }
+    },
+    {
+      "widthDp": 280,
+      "heightDp": 653,
+      "fontScale": 1,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 1344,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 80,
+        "tabBarHeight": 88
+      }
+    },
+    {
+      "widthDp": 280,
+      "heightDp": 653,
+      "fontScale": 1.3,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 1702,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 80,
+        "tabBarHeight": 88
+      }
+    },
+    {
+      "widthDp": 280,
+      "heightDp": 653,
+      "fontScale": 2,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 3116,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 88,
+        "tabBarHeight": 94
+      }
+    },
+    {
+      "widthDp": 280,
+      "heightDp": 653,
+      "fontScale": 3,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 6094,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 112,
+        "tabBarHeight": 110
+      }
+    },
+    {
+      "widthDp": 320,
+      "heightDp": 568,
+      "fontScale": 1,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 1239,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 80,
+        "tabBarHeight": 88
+      }
+    },
+    {
+      "widthDp": 320,
+      "heightDp": 568,
+      "fontScale": 1.3,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 1603,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 80,
+        "tabBarHeight": 88
+      }
+    },
+    {
+      "widthDp": 320,
+      "heightDp": 568,
+      "fontScale": 2,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 2774,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 88,
+        "tabBarHeight": 94
+      }
+    },
+    {
+      "widthDp": 320,
+      "heightDp": 568,
+      "fontScale": 3,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 5174,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 112,
+        "tabBarHeight": 110
+      }
+    },
+    {
+      "widthDp": 360,
+      "heightDp": 640,
+      "fontScale": 1,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 1237,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 80,
+        "tabBarHeight": 88
+      }
+    },
+    {
+      "widthDp": 360,
+      "heightDp": 640,
+      "fontScale": 1.3,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 1566,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 80,
+        "tabBarHeight": 88
+      }
+    },
+    {
+      "widthDp": 360,
+      "heightDp": 640,
+      "fontScale": 2,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 2559,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 88,
+        "tabBarHeight": 94
+      }
+    },
+    {
+      "widthDp": 360,
+      "heightDp": 640,
+      "fontScale": 3,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 4779,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 112,
+        "tabBarHeight": 110
+      }
+    },
+    {
+      "widthDp": 360,
+      "heightDp": 800,
+      "fontScale": 1,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 1237,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 80,
+        "tabBarHeight": 88
+      }
+    },
+    {
+      "widthDp": 360,
+      "heightDp": 800,
+      "fontScale": 1.3,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 1566,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 80,
+        "tabBarHeight": 88
+      }
+    },
+    {
+      "widthDp": 360,
+      "heightDp": 800,
+      "fontScale": 2,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 2559,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 88,
+        "tabBarHeight": 94
+      }
+    },
+    {
+      "widthDp": 360,
+      "heightDp": 800,
+      "fontScale": 3,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 4779,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 112,
+        "tabBarHeight": 110
+      }
+    },
+    {
+      "widthDp": 384,
+      "heightDp": 854,
+      "fontScale": 1,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 1149,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 80,
+        "tabBarHeight": 88
+      }
+    },
+    {
+      "widthDp": 384,
+      "heightDp": 854,
+      "fontScale": 1.3,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 1472,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 80,
+        "tabBarHeight": 88
+      }
+    },
+    {
+      "widthDp": 384,
+      "heightDp": 854,
+      "fontScale": 2,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 2443,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 88,
+        "tabBarHeight": 94
+      }
+    },
+    {
+      "widthDp": 384,
+      "heightDp": 854,
+      "fontScale": 3,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 4525,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 112,
+        "tabBarHeight": 110
+      }
+    },
+    {
+      "widthDp": 393,
+      "heightDp": 852,
+      "fontScale": 1,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 1155,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 80,
+        "tabBarHeight": 88
+      }
+    },
+    {
+      "widthDp": 393,
+      "heightDp": 852,
+      "fontScale": 1.3,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 1446,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 80,
+        "tabBarHeight": 88
+      }
+    },
+    {
+      "widthDp": 393,
+      "heightDp": 852,
+      "fontScale": 2,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 2448,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 88,
+        "tabBarHeight": 94
+      }
+    },
+    {
+      "widthDp": 393,
+      "heightDp": 852,
+      "fontScale": 3,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 4429,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 112,
+        "tabBarHeight": 110
+      }
+    },
+    {
+      "widthDp": 412,
+      "heightDp": 915,
+      "fontScale": 1,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 1143,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 80,
+        "tabBarHeight": 88
+      }
+    },
+    {
+      "widthDp": 412,
+      "heightDp": 915,
+      "fontScale": 1.3,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 1458,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 80,
+        "tabBarHeight": 88
+      }
+    },
+    {
+      "widthDp": 412,
+      "heightDp": 915,
+      "fontScale": 2,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 2412,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 88,
+        "tabBarHeight": 94
+      }
+    },
+    {
+      "widthDp": 412,
+      "heightDp": 915,
+      "fontScale": 3,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 4200,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 112,
+        "tabBarHeight": 110
+      }
+    },
+    {
+      "widthDp": 430,
+      "heightDp": 932,
+      "fontScale": 1,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 1135,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 80,
+        "tabBarHeight": 88
+      }
+    },
+    {
+      "widthDp": 430,
+      "heightDp": 932,
+      "fontScale": 1.3,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 1469,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 80,
+        "tabBarHeight": 88
+      }
+    },
+    {
+      "widthDp": 430,
+      "heightDp": 932,
+      "fontScale": 2,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 2280,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 88,
+        "tabBarHeight": 94
+      }
+    },
+    {
+      "widthDp": 430,
+      "heightDp": 932,
+      "fontScale": 3,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 4071,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 112,
+        "tabBarHeight": 110
+      }
+    },
+    {
+      "widthDp": 540,
+      "heightDp": 720,
+      "fontScale": 1,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 1110,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 80,
+        "tabBarHeight": 88
+      }
+    },
+    {
+      "widthDp": 540,
+      "heightDp": 720,
+      "fontScale": 1.3,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 1321,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 80,
+        "tabBarHeight": 88
+      }
+    },
+    {
+      "widthDp": 540,
+      "heightDp": 720,
+      "fontScale": 2,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 1971,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 88,
+        "tabBarHeight": 94
+      }
+    },
+    {
+      "widthDp": 540,
+      "heightDp": 720,
+      "fontScale": 3,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 3399,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 112,
+        "tabBarHeight": 110
+      }
+    },
+    {
+      "widthDp": 600,
+      "heightDp": 960,
+      "fontScale": 1,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 1113,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 80,
+        "tabBarHeight": 88
+      }
+    },
+    {
+      "widthDp": 600,
+      "heightDp": 960,
+      "fontScale": 1.3,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 1348,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 80,
+        "tabBarHeight": 88
+      }
+    },
+    {
+      "widthDp": 600,
+      "heightDp": 960,
+      "fontScale": 2,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 1951,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 88,
+        "tabBarHeight": 94
+      }
+    },
+    {
+      "widthDp": 600,
+      "heightDp": 960,
+      "fontScale": 3,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 3298,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 112,
+        "tabBarHeight": 110
+      }
+    },
+    {
+      "widthDp": 800,
+      "heightDp": 1280,
+      "fontScale": 1,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 1123,
+      "verticalScrollRequired": false,
+      "header": {
+        "headerHeight": 80,
+        "tabBarHeight": 88
+      }
+    },
+    {
+      "widthDp": 800,
+      "heightDp": 1280,
+      "fontScale": 1.3,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 1229,
+      "verticalScrollRequired": false,
+      "header": {
+        "headerHeight": 80,
+        "tabBarHeight": 88
+      }
+    },
+    {
+      "widthDp": 800,
+      "heightDp": 1280,
+      "fontScale": 2,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 1730,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 88,
+        "tabBarHeight": 94
+      }
+    },
+    {
+      "widthDp": 800,
+      "heightDp": 1280,
+      "fontScale": 3,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 2994,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 112,
+        "tabBarHeight": 110
+      }
+    },
+    {
+      "widthDp": 640,
+      "heightDp": 360,
+      "fontScale": 1,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 1115,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 80,
+        "tabBarHeight": 88
+      }
+    },
+    {
+      "widthDp": 640,
+      "heightDp": 360,
+      "fontScale": 1.3,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 1350,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 80,
+        "tabBarHeight": 88
+      }
+    },
+    {
+      "widthDp": 640,
+      "heightDp": 360,
+      "fontScale": 2,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 1953,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 88,
+        "tabBarHeight": 94
+      }
+    },
+    {
+      "widthDp": 640,
+      "heightDp": 360,
+      "fontScale": 3,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 3058,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 112,
+        "tabBarHeight": 110
+      }
+    },
+    {
+      "widthDp": 844,
+      "heightDp": 390,
+      "fontScale": 1,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 1115,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 80,
+        "tabBarHeight": 88
+      }
+    },
+    {
+      "widthDp": 844,
+      "heightDp": 390,
+      "fontScale": 1.3,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 1221,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 80,
+        "tabBarHeight": 88
+      }
+    },
+    {
+      "widthDp": 844,
+      "heightDp": 390,
+      "fontScale": 2,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 1722,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 88,
+        "tabBarHeight": 94
+      }
+    },
+    {
+      "widthDp": 844,
+      "heightDp": 390,
+      "fontScale": 3,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 2986,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 112,
+        "tabBarHeight": 110
+      }
+    },
+    {
+      "widthDp": 360,
+      "heightDp": 340,
+      "fontScale": 1,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 1229,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 80,
+        "tabBarHeight": 88
+      }
+    },
+    {
+      "widthDp": 360,
+      "heightDp": 340,
+      "fontScale": 1.3,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 1558,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 80,
+        "tabBarHeight": 88
+      }
+    },
+    {
+      "widthDp": 360,
+      "heightDp": 340,
+      "fontScale": 2,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 2551,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 88,
+        "tabBarHeight": 94
+      }
+    },
+    {
+      "widthDp": 360,
+      "heightDp": 340,
+      "fontScale": 3,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 4771,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 112,
+        "tabBarHeight": 110
+      }
+    },
+    {
+      "widthDp": 384,
+      "heightDp": 856,
+      "fontScale": 1.1,
+      "horizontalOverflow": false,
+      "touchTargets48Dp": true,
+      "contentHeightDp": 1300,
+      "verticalScrollRequired": true,
+      "header": {
+        "headerHeight": 80,
+        "tabBarHeight": 88
+      }
+    }
+  ]
+}

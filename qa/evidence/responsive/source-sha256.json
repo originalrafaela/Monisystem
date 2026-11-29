@@ -1,0 +1,16 @@
+{
+  "src/app/perfil.tsx": "25227be944734ceb1d304183255125cf4f76be36c02ab4969b5ebce8f91dbe78",
+  "src/app/ocorrencias.tsx": "c3c530212daec11330a63067a28e0e61cc6fc4472b88ea72df96b9fabd4c81f2",
+  "src/app/_layout.tsx": "7f944814bfa6c6eb986ec57d52ccc731651b63ea54bc7057a6673f268c88ab90",
+  "src/app/index.tsx": "f1a3283a17a3819f0e05c2911e50f565800656e0bc143ca57f44f572873cd28f",
+  "src/app/publicar.tsx": "5bcd21f195e2cf9e760e0cc037e1ee330b20c354ea7cc32352f8c1bc33e22e07",
+  "src/app/preferencias.tsx": "5ec85a8c80fb72c7e187e7a858ee9903d6820325332d155b91e02a30b4155286",
+  "src/components/BrandLogo.tsx": "937c75b2f6d6bbb1ba7677b74ac1956fbf0a23a3b685ae711eb1790ebe982c3f",
+  "src/components/Button.tsx": "844f532c6b0b175870a41ee4c7aed890a91d8c6fc51f3f14d8beae40dcbcdf74",
+  "src/components/ReportPhoto.tsx": "76301824a7315b26cf2417a42b6162601e25f6d8f1926fa60a8f980599c23b71",
+  "src/components/NativeCamera.tsx": "fdd55a16a8281c8232e7c8733f4011654360be09084c4f50141842ecc3d12f7b",
+  "src/components/Screen.tsx": "21fec3a55bf694337c742619e136b992fb79d905914ba3bfeca739eceedab0ff",
+  "src/components/BrandHomeLink.tsx": "c748118f9216f203bf350e535f96e45bbcb20c26353a41d6aa360b3891eb9e3e",
+  "src/components/theme.ts": "d268c41cf5294cedef848b600035e0a7145d319b5abf552f44bebab49d2df1ff",
+  "src/components/layout-metrics.ts": "b628aa2a815579f2aa858fc532d731e05e7ca0bdb18d99ebef2f3e241cb28b79"
+}

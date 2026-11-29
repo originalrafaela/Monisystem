@@ -2,7 +2,7 @@
   "expo": {
     "name": "Monisystem",
     "slug": "monisystem",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "scheme": "monisystem",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
@@ -30,6 +30,7 @@
     },
     "android": {
       "package": "com.monisystem.app",
+      "versionCode": 2,
       "googleServicesFile": "./google-services.json"
     },
     "extra": {

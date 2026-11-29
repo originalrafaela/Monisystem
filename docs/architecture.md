@@ -10,6 +10,13 @@ Detalhes operacionais e limites em [infraestrutura gratuita](free-infrastructure
 As seções de planejamento abaixo registram decisões originais e devem ser lidas
 com essa substituição de infraestrutura.
 
+## Incremento funcional de título e perfil
+
+Os contratos de título, consulta pessoal de 15 dias e investigação do login
+Android estão registrados em [incremento funcional](functional-increment.md).
+As seções originais abaixo contêm planejamento histórico; a implementação atual
+usa os adaptadores nativos e HTTP, câmera e localização Expo já presentes.
+
 ## Limites
 
 O aplicativo Expo usa TypeScript estrito e Expo Router. As rotas coordenam a

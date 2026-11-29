@@ -5,7 +5,7 @@ import type { Coordinates, Region } from '../../src/domain/entities';
 import type { ServiceErrorCode, Result } from '../../src/types/result';
 
 export const DAY = 86_400_000;
-export const RETENTION = 14 * DAY;
+export const RETENTION = 15 * DAY;
 export const MAX_CANDIDATES = 2_000;
 export const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
 export const idSchema = z.string().regex(/^[a-zA-Z0-9_-]{1,128}$/);
@@ -25,7 +25,7 @@ export const createReportSchema = z.object({
 export const feedSchema = z.object({
   center: coordinatesSchema,
   // Local safety ceiling. Increasing it requires review, not a silent clamp.
-  radiusMeters: z.number().finite().positive().max(5_000),
+  radiusMeters: z.number().finite().positive().max(10_000),
   categoryIds: z.array(categorySchema).max(7),
   regionIds: z.array(idSchema).max(50),
   cursor: z.string().max(1024).nullable(),

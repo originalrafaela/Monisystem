@@ -1,5 +1,6 @@
 export const APP_POLICY = {
   initialFeedRadiusMeters: 5_000,
-  historyRetentionDays: 14,
+  maxFeedRadiusMeters: 10_000,
+  historyRetentionDays: 15,
   maxPriorityCategories: 3,
 } as const;

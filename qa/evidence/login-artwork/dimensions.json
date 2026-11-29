@@ -1,0 +1,449 @@
+{
+  "method": "component props and geometry, not physical rendering",
+  "intrinsicPixels": [
+    1254,
+    1254
+  ],
+  "measurements": [
+    {
+      "windowDp": [
+        240,
+        320
+      ],
+      "fontScale": 1,
+      "artworkDp": {
+        "width": 81.6,
+        "height": 81.6
+      }
+    },
+    {
+      "windowDp": [
+        240,
+        320
+      ],
+      "fontScale": 1.1,
+      "artworkDp": {
+        "width": 74.18181818181817,
+        "height": 74.18181818181817
+      }
+    },
+    {
+      "windowDp": [
+        240,
+        320
+      ],
+      "fontScale": 1.3,
+      "artworkDp": {
+        "width": 62.76923076923076,
+        "height": 62.76923076923076
+      }
+    },
+    {
+      "windowDp": [
+        240,
+        320
+      ],
+      "fontScale": 2,
+      "artworkDp": {
+        "width": 40.8,
+        "height": 40.8
+      }
+    },
+    {
+      "windowDp": [
+        240,
+        320
+      ],
+      "fontScale": 3,
+      "artworkDp": {
+        "width": 27.2,
+        "height": 27.2
+      }
+    },
+    {
+      "windowDp": [
+        320,
+        568
+      ],
+      "fontScale": 1,
+      "artworkDp": {
+        "width": 156,
+        "height": 156
+      }
+    },
+    {
+      "windowDp": [
+        320,
+        568
+      ],
+      "fontScale": 1.1,
+      "artworkDp": {
+        "width": 141.8181818181818,
+        "height": 141.8181818181818
+      }
+    },
+    {
+      "windowDp": [
+        320,
+        568
+      ],
+      "fontScale": 1.3,
+      "artworkDp": {
+        "width": 120,
+        "height": 120
+      }
+    },
+    {
+      "windowDp": [
+        320,
+        568
+      ],
+      "fontScale": 2,
+      "artworkDp": {
+        "width": 78,
+        "height": 78
+      }
+    },
+    {
+      "windowDp": [
+        320,
+        568
+      ],
+      "fontScale": 3,
+      "artworkDp": {
+        "width": 52,
+        "height": 52
+      }
+    },
+    {
+      "windowDp": [
+        360,
+        640
+      ],
+      "fontScale": 1,
+      "artworkDp": {
+        "width": 177.6,
+        "height": 177.6
+      }
+    },
+    {
+      "windowDp": [
+        360,
+        640
+      ],
+      "fontScale": 1.1,
+      "artworkDp": {
+        "width": 161.45454545454547,
+        "height": 161.45454545454547
+      }
+    },
+    {
+      "windowDp": [
+        360,
+        640
+      ],
+      "fontScale": 1.3,
+      "artworkDp": {
+        "width": 136.6153846153846,
+        "height": 136.6153846153846
+      }
+    },
+    {
+      "windowDp": [
+        360,
+        640
+      ],
+      "fontScale": 2,
+      "artworkDp": {
+        "width": 88.8,
+        "height": 88.8
+      }
+    },
+    {
+      "windowDp": [
+        360,
+        640
+      ],
+      "fontScale": 3,
+      "artworkDp": {
+        "width": 59.2,
+        "height": 59.2
+      }
+    },
+    {
+      "windowDp": [
+        384,
+        856
+      ],
+      "fontScale": 1,
+      "artworkDp": {
+        "width": 240,
+        "height": 240
+      }
+    },
+    {
+      "windowDp": [
+        384,
+        856
+      ],
+      "fontScale": 1.1,
+      "artworkDp": {
+        "width": 220.36363636363632,
+        "height": 220.36363636363632
+      }
+    },
+    {
+      "windowDp": [
+        384,
+        856
+      ],
+      "fontScale": 1.3,
+      "artworkDp": {
+        "width": 186.46153846153842,
+        "height": 186.46153846153842
+      }
+    },
+    {
+      "windowDp": [
+        384,
+        856
+      ],
+      "fontScale": 2,
+      "artworkDp": {
+        "width": 121.19999999999999,
+        "height": 121.19999999999999
+      }
+    },
+    {
+      "windowDp": [
+        384,
+        856
+      ],
+      "fontScale": 3,
+      "artworkDp": {
+        "width": 80.8,
+        "height": 80.8
+      }
+    },
+    {
+      "windowDp": [
+        412,
+        915
+      ],
+      "fontScale": 1,
+      "artworkDp": {
+        "width": 240,
+        "height": 240
+      }
+    },
+    {
+      "windowDp": [
+        412,
+        915
+      ],
+      "fontScale": 1.1,
+      "artworkDp": {
+        "width": 236.45454545454538,
+        "height": 236.45454545454538
+      }
+    },
+    {
+      "windowDp": [
+        412,
+        915
+      ],
+      "fontScale": 1.3,
+      "artworkDp": {
+        "width": 200.07692307692304,
+        "height": 200.07692307692304
+      }
+    },
+    {
+      "windowDp": [
+        412,
+        915
+      ],
+      "fontScale": 2,
+      "artworkDp": {
+        "width": 130.04999999999998,
+        "height": 130.04999999999998
+      }
+    },
+    {
+      "windowDp": [
+        412,
+        915
+      ],
+      "fontScale": 3,
+      "artworkDp": {
+        "width": 86.69999999999999,
+        "height": 86.69999999999999
+      }
+    },
+    {
+      "windowDp": [
+        600,
+        960
+      ],
+      "fontScale": 1,
+      "artworkDp": {
+        "width": 240,
+        "height": 240
+      }
+    },
+    {
+      "windowDp": [
+        600,
+        960
+      ],
+      "fontScale": 1.1,
+      "artworkDp": {
+        "width": 240,
+        "height": 240
+      }
+    },
+    {
+      "windowDp": [
+        600,
+        960
+      ],
+      "fontScale": 1.3,
+      "artworkDp": {
+        "width": 210.46153846153842,
+        "height": 210.46153846153842
+      }
+    },
+    {
+      "windowDp": [
+        600,
+        960
+      ],
+      "fontScale": 2,
+      "artworkDp": {
+        "width": 136.79999999999998,
+        "height": 136.79999999999998
+      }
+    },
+    {
+      "windowDp": [
+        600,
+        960
+      ],
+      "fontScale": 3,
+      "artworkDp": {
+        "width": 91.19999999999999,
+        "height": 91.19999999999999
+      }
+    },
+    {
+      "windowDp": [
+        800,
+        1280
+      ],
+      "fontScale": 1,
+      "artworkDp": {
+        "width": 240,
+        "height": 240
+      }
+    },
+    {
+      "windowDp": [
+        800,
+        1280
+      ],
+      "fontScale": 1.1,
+      "artworkDp": {
+        "width": 240,
+        "height": 240
+      }
+    },
+    {
+      "windowDp": [
+        800,
+        1280
+      ],
+      "fontScale": 1.3,
+      "artworkDp": {
+        "width": 240,
+        "height": 240
+      }
+    },
+    {
+      "windowDp": [
+        800,
+        1280
+      ],
+      "fontScale": 2,
+      "artworkDp": {
+        "width": 184.79999999999998,
+        "height": 184.79999999999998
+      }
+    },
+    {
+      "windowDp": [
+        800,
+        1280
+      ],
+      "fontScale": 3,
+      "artworkDp": {
+        "width": 123.19999999999999,
+        "height": 123.19999999999999
+      }
+    },
+    {
+      "windowDp": [
+        640,
+        360
+      ],
+      "fontScale": 1,
+      "artworkDp": {
+        "width": 93.6,
+        "height": 93.6
+      }
+    },
+    {
+      "windowDp": [
+        640,
+        360
+      ],
+      "fontScale": 1.1,
+      "artworkDp": {
+        "width": 85.09090909090908,
+        "height": 85.09090909090908
+      }
+    },
+    {
+      "windowDp": [
+        640,
+        360
+      ],
+      "fontScale": 1.3,
+      "artworkDp": {
+        "width": 72,
+        "height": 72
+      }
+    },
+    {
+      "windowDp": [
+        640,
+        360
+      ],
+      "fontScale": 2,
+      "artworkDp": {
+        "width": 46.8,
+        "height": 46.8
+      }
+    },
+    {
+      "windowDp": [
+        640,
+        360
+      ],
+      "fontScale": 3,
+      "artworkDp": {
+        "width": 31.2,
+        "height": 31.2
+      }
+    }
+  ]
+}

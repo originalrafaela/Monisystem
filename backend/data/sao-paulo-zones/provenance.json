@@ -1,0 +1,40 @@
+{
+  "source": "Prefeitura de São Paulo — GeoSampa / SMUL",
+  "retrievedOn": "2026-11-11",
+  "subprefeiturasUrl": "https://wfs.geosampa.prefeitura.sp.gov.br/geoserver/geoportal/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geoportal:subprefeitura&outputFormat=application/json&srsName=EPSG:31983&format_options=precision:15",
+  "municipalityRequest": {
+    "endpoint": "https://wfs.geosampa.prefeitura.sp.gov.br/geoserver/geoportal/ows",
+    "service": "WFS",
+    "version": "2.0.0",
+    "request": "GetFeature",
+    "typeNames": "geoportal:area_contexto",
+    "outputFormat": "application/json",
+    "srsName": "EPSG:31983",
+    "format_options": "precision:15",
+    "CQL_FILTER": "nm_area_contexto='São Paulo'"
+  },
+  "compositionSource": "https://prefeitura.sp.gov.br/documents/d/licenciamento/2025_regioes_subprefeituras_e_distritos_municipais-1-",
+  "classification": "Official cd_regiao_05 / nm_regiao_05; not nm_regiao_08 or urban zoning",
+  "sourceCrs": "SIRGAS 2000 / UTM zone 23S EPSG:31983",
+  "outputCrs": "WGS84 geographic EPSG:4326",
+  "processing": "mapshaper 0.7.101; native snap 0.01m, clean gap-width=1m, dissolve official five-region attribute, reproject; no simplification",
+  "tools": {
+    "mapshaper": "0.7.101",
+    "turf": "7.4.0"
+  },
+  "license": "GeoSampa municipal geospatial layers CC BY-SA; attribution Prefeitura de São Paulo / SMUL; derived data retain attribution and share-alike terms",
+  "remoteOperationsExecuted": false,
+  "artifactSha256": {
+    "source-subprefeituras-native.geojson": "c1652bee81c0871f0771b00e6265e60bb0450422513723a38fc2c1234e3d559d",
+    "source-municipality-native.geojson": "08c83ce521b977be74149b2347795bc291053f0fe43271a636446d52564fe67e",
+    "normalized-native.geojson": "ff6249479311d394b567cff7abed0aee2b67c9b85c4d3e47e13dca31ac46f3f1",
+    "normalized-subprefeituras.geojson": "730c94efc5d2043a36d23ce0502a22660e7bdf3fa3b3541d111a2474d6880943",
+    "original-zones.geojson": "816ad88fb4fe2146c54a37f06e03e232dad04f4346dd2c64b260ed2559958e91",
+    "zones.geojson": "f0ba00058656d3df5f8483b2e25448b74b8d34ab4e1221961a28018b9acdba3a",
+    "municipality.geojson": "010a639afaa3a429afd3c9e87b472a1babd94e9c1c6b1f0b1cd8c78105b8c9ee",
+    "regions.json": "28fe694160df58d1e08076a329a4e37e6031b0ad0afb0492060cf56a524a266c",
+    "grouping.json": "c5502e1febbd2895885c917473f8201e55384a20237b09c513973fe38e53f7b7",
+    "validation.json": "0a402f2c1c18cd489b866f395f40a3df52871111eac101c806e03366d292bb03",
+    "backend-test.json": "5207f379f37b4fef13f509725d3a1589c2feee13d38cab5c75457bd01af1fb3f"
+  }
+}

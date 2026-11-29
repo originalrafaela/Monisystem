@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { CameraView, useCameraPermissions } from 'expo-camera';
-import { Linking, Modal, StyleSheet, Text, View } from 'react-native';
+import { Linking, Modal, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button } from './Button';
 import { colors, ui } from './theme';
@@ -24,7 +24,7 @@ export function NativeCamera({ onCapture, onCancel }: { onCapture(uri: string): 
     finally { lock.current = false; setBusy(false); }
   }
   return <Modal visible animationType="slide" onRequestClose={() => { if (!lock.current) onCancel(); }}>
-    <SafeAreaView style={styles.screen}>
+    <SafeAreaView style={styles.screen}><ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
       <Text style={ui.heading}>Fotografar ocorrência</Text>
       {!permission ? <Text style={ui.body}>Verificando permissão…</Text> : !permission.granted ? <View style={ui.card}>
         <Text style={ui.body}>Autorize a câmera para fotografar o local da ocorrência. Áudio não será gravado.</Text>
@@ -33,10 +33,11 @@ export function NativeCamera({ onCapture, onCancel }: { onCapture(uri: string): 
         <Button title="Capturar foto" disabled={!ready} loading={busy} onPress={() => void capture()} /></>}
       {!!error && <Text accessibilityLiveRegion="polite" style={ui.body}>{error}</Text>}
       <Button title="Cancelar captura" secondary disabled={busy} onPress={onCancel} />
-    </SafeAreaView>
+    </ScrollView></SafeAreaView>
   </Modal>;
 }
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.background, padding: 20, gap: 16 },
-  camera: { flex: 1, minHeight: 200, borderRadius: 16, overflow: 'hidden' },
+  screen: { flex: 1, backgroundColor: colors.background },
+  content: { flexGrow: 1, padding: 16, gap: 16 },
+  camera: { width: '100%', aspectRatio: 3 / 4, maxHeight: 440, borderRadius: 16, overflow: 'hidden' },
 });

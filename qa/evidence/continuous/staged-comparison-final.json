@@ -1,0 +1,10 @@
+{
+  "reviewedAt": "2026-11-05T19:48:33.419229+00:00",
+  "candidateFiles": 76,
+  "differentFromWorkingTree": [],
+  "diffCheckExit": 0,
+  "additionalQaReportsNotInCandidate": [
+    "qa/continuous.md",
+    "qa/continuous-matrix.md"
+  ]
+}

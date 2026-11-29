@@ -1,0 +1,275 @@
+[
+  {
+    "code": "3503901",
+    "name": "Arujá",
+    "valid": true,
+    "areaChangeSquareMeters": -280.01370710134506,
+    "relativeAreaChange": 0.00000289876633872574
+  },
+  {
+    "code": "3505708",
+    "name": "Barueri",
+    "valid": true,
+    "areaChangeSquareMeters": -690.6576020494103,
+    "relativeAreaChange": 0.000010382760036871121
+  },
+  {
+    "code": "3506607",
+    "name": "Biritiba Mirim",
+    "valid": true,
+    "areaChangeSquareMeters": 65.12250274419785,
+    "relativeAreaChange": 2.0469358241143142e-7
+  },
+  {
+    "code": "3509007",
+    "name": "Caieiras",
+    "valid": true,
+    "areaChangeSquareMeters": 498.37164759635925,
+    "relativeAreaChange": 0.000005086622642707074
+  },
+  {
+    "code": "3509205",
+    "name": "Cajamar",
+    "valid": true,
+    "areaChangeSquareMeters": -8.092477083206177,
+    "relativeAreaChange": 6.138407178966131e-8
+  },
+  {
+    "code": "3510609",
+    "name": "Carapicuíba",
+    "valid": true,
+    "areaChangeSquareMeters": 101.43043217808008,
+    "relativeAreaChange": 0.000002955883157068437
+  },
+  {
+    "code": "3513009",
+    "name": "Cotia",
+    "valid": true,
+    "areaChangeSquareMeters": 320.0327573418617,
+    "relativeAreaChange": 9.854648213471917e-7
+  },
+  {
+    "code": "3513801",
+    "name": "Diadema",
+    "valid": true,
+    "areaChangeSquareMeters": -56.29091992229223,
+    "relativeAreaChange": 0.000001823063410557294
+  },
+  {
+    "code": "3515004",
+    "name": "Embu das Artes",
+    "valid": true,
+    "areaChangeSquareMeters": 87.43482731282711,
+    "relativeAreaChange": 0.000001241494965053252
+  },
+  {
+    "code": "3515103",
+    "name": "Embu-Guaçu",
+    "valid": true,
+    "areaChangeSquareMeters": 438.0085723698139,
+    "relativeAreaChange": 0.000002814232967401645
+  },
+  {
+    "code": "3515707",
+    "name": "Ferraz de Vasconcelos",
+    "valid": true,
+    "areaChangeSquareMeters": 288.0319475978613,
+    "relativeAreaChange": 0.00000971462137790217
+  },
+  {
+    "code": "3516309",
+    "name": "Francisco Morato",
+    "valid": true,
+    "areaChangeSquareMeters": 7.845305845141411,
+    "relativeAreaChange": 1.5972269077836125e-7
+  },
+  {
+    "code": "3516408",
+    "name": "Franco da Rocha",
+    "valid": true,
+    "areaChangeSquareMeters": -128.62031222879887,
+    "relativeAreaChange": 9.664052846551748e-7
+  },
+  {
+    "code": "3518305",
+    "name": "Guararema",
+    "valid": true,
+    "areaChangeSquareMeters": -872.1253176927567,
+    "relativeAreaChange": 0.000003212764724765615
+  },
+  {
+    "code": "3518800",
+    "name": "Guarulhos",
+    "valid": true,
+    "areaChangeSquareMeters": -443.21837574243546,
+    "relativeAreaChange": 0.0000013868190418325154
+  },
+  {
+    "code": "3522208",
+    "name": "Itapecerica da Serra",
+    "valid": true,
+    "areaChangeSquareMeters": -707.1981752812862,
+    "relativeAreaChange": 0.0000046722605253407325
+  },
+  {
+    "code": "3522505",
+    "name": "Itapevi",
+    "valid": true,
+    "areaChangeSquareMeters": 19.20629234611988,
+    "relativeAreaChange": 2.3202453565937237e-7
+  },
+  {
+    "code": "3523107",
+    "name": "Itaquaquecetuba",
+    "valid": true,
+    "areaChangeSquareMeters": -218.190258577466,
+    "relativeAreaChange": 0.000002636104281622285
+  },
+  {
+    "code": "3525003",
+    "name": "Jandira",
+    "valid": true,
+    "areaChangeSquareMeters": -47.914094123989344,
+    "relativeAreaChange": 0.000002791893133936306
+  },
+  {
+    "code": "3526209",
+    "name": "Juquitiba",
+    "valid": true,
+    "areaChangeSquareMeters": -345.8007741570473,
+    "relativeAreaChange": 6.595929232618363e-7
+  },
+  {
+    "code": "3528502",
+    "name": "Mairiporã",
+    "valid": true,
+    "areaChangeSquareMeters": 108.9466901421547,
+    "relativeAreaChange": 3.391276065643731e-7
+  },
+  {
+    "code": "3529401",
+    "name": "Mauá",
+    "valid": true,
+    "areaChangeSquareMeters": 28.58521717041731,
+    "relativeAreaChange": 4.5972932811045855e-7
+  },
+  {
+    "code": "3530607",
+    "name": "Mogi das Cruzes",
+    "valid": true,
+    "areaChangeSquareMeters": 975.2912389039993,
+    "relativeAreaChange": 0.0000013655709690401171
+  },
+  {
+    "code": "3534401",
+    "name": "Osasco",
+    "valid": true,
+    "areaChangeSquareMeters": 471.98575998842716,
+    "relativeAreaChange": 0.000007244394520566168
+  },
+  {
+    "code": "3539103",
+    "name": "Pirapora do Bom Jesus",
+    "valid": true,
+    "areaChangeSquareMeters": -21.32641665637493,
+    "relativeAreaChange": 1.9644601420577743e-7
+  },
+  {
+    "code": "3539806",
+    "name": "Poá",
+    "valid": true,
+    "areaChangeSquareMeters": 407.82429219409823,
+    "relativeAreaChange": 0.000023567929792222642
+  },
+  {
+    "code": "3543303",
+    "name": "Ribeirão Pires",
+    "valid": true,
+    "areaChangeSquareMeters": -319.4793789535761,
+    "relativeAreaChange": 0.000003220515584801818
+  },
+  {
+    "code": "3544103",
+    "name": "Rio Grande da Serra",
+    "valid": true,
+    "areaChangeSquareMeters": -149.33018582314253,
+    "relativeAreaChange": 0.000004099681538727972
+  },
+  {
+    "code": "3545001",
+    "name": "Salesópolis",
+    "valid": true,
+    "areaChangeSquareMeters": 177.09145939350128,
+    "relativeAreaChange": 4.157159797814024e-7
+  },
+  {
+    "code": "3546801",
+    "name": "Santa Isabel",
+    "valid": true,
+    "areaChangeSquareMeters": -220.15131658315659,
+    "relativeAreaChange": 6.052398258233731e-7
+  },
+  {
+    "code": "3547304",
+    "name": "Santana de Parnaíba",
+    "valid": true,
+    "areaChangeSquareMeters": 130.02416238188744,
+    "relativeAreaChange": 7.210941563604666e-7
+  },
+  {
+    "code": "3547809",
+    "name": "Santo André",
+    "valid": true,
+    "areaChangeSquareMeters": 380.70012605190277,
+    "relativeAreaChange": 0.0000021605139974824926
+  },
+  {
+    "code": "3548708",
+    "name": "São Bernardo do Campo",
+    "valid": true,
+    "areaChangeSquareMeters": -124.64089149236679,
+    "relativeAreaChange": 3.0461678716970986e-7
+  },
+  {
+    "code": "3548807",
+    "name": "São Caetano do Sul",
+    "valid": true,
+    "areaChangeSquareMeters": -154.7548785544932,
+    "relativeAreaChange": 0.000010012246766647835
+  },
+  {
+    "code": "3549953",
+    "name": "São Lourenço da Serra",
+    "valid": true,
+    "areaChangeSquareMeters": -156.24463972449303,
+    "relativeAreaChange": 8.365164471638384e-7
+  },
+  {
+    "code": "3550308",
+    "name": "São Paulo",
+    "valid": true,
+    "areaChangeSquareMeters": -422.3885569572449,
+    "relativeAreaChange": 2.767535022929927e-7
+  },
+  {
+    "code": "3552502",
+    "name": "Suzano",
+    "valid": true,
+    "areaChangeSquareMeters": -41.92815661430359,
+    "relativeAreaChange": 2.0282848222577475e-7
+  },
+  {
+    "code": "3552809",
+    "name": "Taboão da Serra",
+    "valid": true,
+    "areaChangeSquareMeters": 413.1002685725689,
+    "relativeAreaChange": 0.000020232147213800007
+  },
+  {
+    "code": "3556453",
+    "name": "Vargem Grande Paulista",
+    "valid": true,
+    "areaChangeSquareMeters": -48.10471057891846,
+    "relativeAreaChange": 0.0000011295233077266663
+  }
+]

@@ -1,0 +1,929 @@
+{
+  "sourceSha256": "6b2497a43820fda2ab013d8cba7c533bfe830f4b141db28367eeb4aa3a60515b",
+  "count": 39,
+  "checks": [
+    {
+      "id": "aruja",
+      "ibgeCode": "3503901",
+      "polygons": 1,
+      "firestoreBytes": 176198,
+      "rings": 1,
+      "points": 2628,
+      "jsonBytes": 140415,
+      "compatible": true,
+      "representative": [
+        -46.31920472763609,
+        -23.385994402726315
+      ]
+    },
+    {
+      "id": "barueri",
+      "ibgeCode": "3505708",
+      "polygons": 1,
+      "firestoreBytes": 104176,
+      "rings": 1,
+      "points": 1553,
+      "jsonBytes": 83249,
+      "compatible": true,
+      "representative": [
+        -46.87723972744824,
+        -23.50543140700315
+      ]
+    },
+    {
+      "id": "biritiba-mirim",
+      "ibgeCode": "3506607",
+      "polygons": 1,
+      "firestoreBytes": 149817,
+      "rings": 1,
+      "points": 2234,
+      "jsonBytes": 117112,
+      "compatible": true,
+      "representative": [
+        -46.021322789487776,
+        -23.624165161009003
+      ]
+    },
+    {
+      "id": "caieiras",
+      "ibgeCode": "3509007",
+      "polygons": 1,
+      "firestoreBytes": 119052,
+      "rings": 1,
+      "points": 1775,
+      "jsonBytes": 94075,
+      "compatible": true,
+      "representative": [
+        -46.745197912356026,
+        -23.375972514743662
+      ]
+    },
+    {
+      "id": "cajamar",
+      "ibgeCode": "3509205",
+      "polygons": 1,
+      "firestoreBytes": 93255,
+      "rings": 1,
+      "points": 1390,
+      "jsonBytes": 73914,
+      "compatible": true,
+      "representative": [
+        -46.87203039273565,
+        -23.351489848533557
+      ]
+    },
+    {
+      "id": "carapicuiba",
+      "ibgeCode": "3510609",
+      "polygons": 1,
+      "firestoreBytes": 65392,
+      "rings": 1,
+      "points": 974,
+      "jsonBytes": 51179,
+      "compatible": true,
+      "representative": [
+        -46.842063324646176,
+        -23.55032809567267
+      ]
+    },
+    {
+      "id": "cotia",
+      "ibgeCode": "3513009",
+      "polygons": 1,
+      "firestoreBytes": 179145,
+      "rings": 1,
+      "points": 2672,
+      "jsonBytes": 140592,
+      "compatible": true,
+      "representative": [
+        -46.960515331762075,
+        -23.67516003593416
+      ]
+    },
+    {
+      "id": "diadema",
+      "ibgeCode": "3513801",
+      "polygons": 1,
+      "firestoreBytes": 60425,
+      "rings": 1,
+      "points": 900,
+      "jsonBytes": 47976,
+      "compatible": true,
+      "representative": [
+        -46.61140848440137,
+        -23.69730546376138
+      ]
+    },
+    {
+      "id": "embu-das-artes",
+      "ibgeCode": "3515004",
+      "polygons": 1,
+      "firestoreBytes": 70690,
+      "rings": 1,
+      "points": 1053,
+      "jsonBytes": 55744,
+      "compatible": true,
+      "representative": [
+        -46.85150832019982,
+        -23.651292776523075
+      ]
+    },
+    {
+      "id": "embu-guacu",
+      "ibgeCode": "3515103",
+      "polygons": 1,
+      "firestoreBytes": 129107,
+      "rings": 1,
+      "points": 1925,
+      "jsonBytes": 103087,
+      "compatible": true,
+      "representative": [
+        -46.830698529780236,
+        -23.854400039273635
+      ]
+    },
+    {
+      "id": "ferraz-de-vasconcelos",
+      "ibgeCode": "3515707",
+      "polygons": 1,
+      "firestoreBytes": 76667,
+      "rings": 1,
+      "points": 1142,
+      "jsonBytes": 60857,
+      "compatible": true,
+      "representative": [
+        -46.373944676882836,
+        -23.560976577277216
+      ]
+    },
+    {
+      "id": "francisco-morato",
+      "ibgeCode": "3516309",
+      "polygons": 1,
+      "firestoreBytes": 43090,
+      "rings": 1,
+      "points": 641,
+      "jsonBytes": 33789,
+      "compatible": true,
+      "representative": [
+        -46.72350832909618,
+        -23.273708004925165
+      ]
+    },
+    {
+      "id": "franco-da-rocha",
+      "ibgeCode": "3516408",
+      "polygons": 1,
+      "firestoreBytes": 101847,
+      "rings": 1,
+      "points": 1518,
+      "jsonBytes": 79624,
+      "compatible": true,
+      "representative": [
+        -46.73575069760913,
+        -23.314170723025793
+      ]
+    },
+    {
+      "id": "guararema",
+      "ibgeCode": "3518305",
+      "polygons": 1,
+      "firestoreBytes": 111215,
+      "rings": 1,
+      "points": 1658,
+      "jsonBytes": 86790,
+      "compatible": true,
+      "representative": [
+        -46.05856188384997,
+        -23.42756991995839
+      ]
+    },
+    {
+      "id": "guarulhos",
+      "ibgeCode": "3518800",
+      "polygons": 1,
+      "firestoreBytes": 190007,
+      "rings": 1,
+      "points": 2834,
+      "jsonBytes": 151561,
+      "compatible": true,
+      "representative": [
+        -46.4549894565055,
+        -23.402716151467875
+      ]
+    },
+    {
+      "id": "itapecerica-da-serra",
+      "ibgeCode": "3522208",
+      "polygons": 1,
+      "firestoreBytes": 145675,
+      "rings": 1,
+      "points": 2172,
+      "jsonBytes": 116090,
+      "compatible": true,
+      "representative": [
+        -46.85884455049364,
+        -23.737258263970503
+      ]
+    },
+    {
+      "id": "itapevi",
+      "ibgeCode": "3522505",
+      "polygons": 1,
+      "firestoreBytes": 70475,
+      "rings": 1,
+      "points": 1050,
+      "jsonBytes": 55523,
+      "compatible": true,
+      "representative": [
+        -46.9676859417707,
+        -23.550985370332583
+      ]
+    },
+    {
+      "id": "itaquaquecetuba",
+      "ibgeCode": "3523107",
+      "polygons": 1,
+      "firestoreBytes": 122014,
+      "rings": 1,
+      "points": 1819,
+      "jsonBytes": 96771,
+      "compatible": true,
+      "representative": [
+        -46.333797761298214,
+        -23.46146975943868
+      ]
+    },
+    {
+      "id": "jandira",
+      "ibgeCode": "3525003",
+      "polygons": 1,
+      "firestoreBytes": 55400,
+      "rings": 1,
+      "points": 825,
+      "jsonBytes": 43750,
+      "compatible": true,
+      "representative": [
+        -46.89946007930838,
+        -23.54459758844477
+      ]
+    },
+    {
+      "id": "juquitiba",
+      "ibgeCode": "3526209",
+      "polygons": 1,
+      "firestoreBytes": 211983,
+      "rings": 1,
+      "points": 3162,
+      "jsonBytes": 168824,
+      "compatible": true,
+      "representative": [
+        -47.024459707166415,
+        -23.955334632653972
+      ]
+    },
+    {
+      "id": "mairipora",
+      "ibgeCode": "3528502",
+      "polygons": 1,
+      "firestoreBytes": 156039,
+      "rings": 1,
+      "points": 2327,
+      "jsonBytes": 123636,
+      "compatible": true,
+      "representative": [
+        -46.56125981592831,
+        -23.317221025640368
+      ]
+    },
+    {
+      "id": "maua",
+      "ibgeCode": "3529401",
+      "polygons": 1,
+      "firestoreBytes": 99079,
+      "rings": 1,
+      "points": 1477,
+      "jsonBytes": 78758,
+      "compatible": true,
+      "representative": [
+        -46.44633623259599,
+        -23.666122879143558
+      ]
+    },
+    {
+      "id": "mogi-das-cruzes",
+      "ibgeCode": "3530607",
+      "polygons": 1,
+      "firestoreBytes": 335945,
+      "rings": 1,
+      "points": 5012,
+      "jsonBytes": 263424,
+      "compatible": true,
+      "representative": [
+        -46.18607084116118,
+        -23.569579725685646
+      ]
+    },
+    {
+      "id": "osasco",
+      "ibgeCode": "3534401",
+      "polygons": 1,
+      "firestoreBytes": 86419,
+      "rings": 1,
+      "points": 1288,
+      "jsonBytes": 68890,
+      "compatible": true,
+      "representative": [
+        -46.78927545257253,
+        -23.528655203765727
+      ]
+    },
+    {
+      "id": "pirapora-do-bom-jesus",
+      "ibgeCode": "3539103",
+      "polygons": 1,
+      "firestoreBytes": 60386,
+      "rings": 1,
+      "points": 899,
+      "jsonBytes": 48135,
+      "compatible": true,
+      "representative": [
+        -46.984913294591124,
+        -23.378302462054275
+      ]
+    },
+    {
+      "id": "poa",
+      "ibgeCode": "3539806",
+      "polygons": 1,
+      "firestoreBytes": 47755,
+      "rings": 1,
+      "points": 711,
+      "jsonBytes": 37696,
+      "compatible": true,
+      "representative": [
+        -46.34678310795052,
+        -23.53047631110771
+      ]
+    },
+    {
+      "id": "ribeirao-pires",
+      "ibgeCode": "3543303",
+      "polygons": 1,
+      "firestoreBytes": 97089,
+      "rings": 1,
+      "points": 1447,
+      "jsonBytes": 76721,
+      "compatible": true,
+      "representative": [
+        -46.40280391563075,
+        -23.701078917641365
+      ]
+    },
+    {
+      "id": "rio-grande-da-serra",
+      "ibgeCode": "3544103",
+      "polygons": 1,
+      "firestoreBytes": 61990,
+      "rings": 1,
+      "points": 923,
+      "jsonBytes": 48373,
+      "compatible": true,
+      "representative": [
+        -46.379456747424925,
+        -23.737858360667104
+      ]
+    },
+    {
+      "id": "salesopolis",
+      "ibgeCode": "3545001",
+      "polygons": 1,
+      "firestoreBytes": 104654,
+      "rings": 1,
+      "points": 1560,
+      "jsonBytes": 82552,
+      "compatible": true,
+      "representative": [
+        -45.842587241280945,
+        -23.580196374696815
+      ]
+    },
+    {
+      "id": "santa-isabel",
+      "ibgeCode": "3546801",
+      "polygons": 1,
+      "firestoreBytes": 201403,
+      "rings": 1,
+      "points": 3004,
+      "jsonBytes": 158716,
+      "compatible": true,
+      "representative": [
+        -46.242373057008805,
+        -23.28901668576081
+      ]
+    },
+    {
+      "id": "santana-de-parnaiba",
+      "ibgeCode": "3547304",
+      "polygons": 1,
+      "firestoreBytes": 192373,
+      "rings": 1,
+      "points": 2869,
+      "jsonBytes": 153474,
+      "compatible": true,
+      "representative": [
+        -46.91696699466887,
+        -23.449468675128834
+      ]
+    },
+    {
+      "id": "santo-andre",
+      "ibgeCode": "3547809",
+      "polygons": 1,
+      "firestoreBytes": 187868,
+      "rings": 1,
+      "points": 2802,
+      "jsonBytes": 147776,
+      "compatible": true,
+      "representative": [
+        -46.560008634999996,
+        -23.6529709574999
+      ]
+    },
+    {
+      "id": "sao-bernardo-do-campo",
+      "ibgeCode": "3548708",
+      "polygons": 1,
+      "firestoreBytes": 216162,
+      "rings": 1,
+      "points": 3224,
+      "jsonBytes": 172199,
+      "compatible": true,
+      "representative": [
+        -46.55070678265399,
+        -23.81298542821411
+      ]
+    },
+    {
+      "id": "sao-caetano-do-sul",
+      "ibgeCode": "3548807",
+      "polygons": 1,
+      "firestoreBytes": 17099,
+      "rings": 1,
+      "points": 253,
+      "jsonBytes": 13483,
+      "compatible": true,
+      "representative": [
+        -46.56613724096198,
+        -23.626051284533435
+      ]
+    },
+    {
+      "id": "sao-lourenco-da-serra",
+      "ibgeCode": "3549953",
+      "polygons": 1,
+      "firestoreBytes": 87925,
+      "rings": 1,
+      "points": 1310,
+      "jsonBytes": 69725,
+      "compatible": true,
+      "representative": [
+        -46.93642482391973,
+        -23.852432011424327
+      ]
+    },
+    {
+      "id": "sao-paulo",
+      "ibgeCode": "3550308",
+      "polygons": 1,
+      "firestoreBytes": 705774,
+      "rings": 1,
+      "points": 10532,
+      "jsonBytes": 563887,
+      "compatible": true,
+      "representative": [
+        -46.64818795628035,
+        -23.65037709766286
+      ]
+    },
+    {
+      "id": "suzano",
+      "ibgeCode": "3552502",
+      "polygons": 1,
+      "firestoreBytes": 201726,
+      "rings": 1,
+      "points": 3009,
+      "jsonBytes": 159417,
+      "compatible": true,
+      "representative": [
+        -46.31044842802498,
+        -23.608388003273237
+      ]
+    },
+    {
+      "id": "taboao-da-serra",
+      "ibgeCode": "3552809",
+      "polygons": 1,
+      "firestoreBytes": 35116,
+      "rings": 1,
+      "points": 522,
+      "jsonBytes": 27859,
+      "compatible": true,
+      "representative": [
+        -46.78639152449363,
+        -23.620527999592003
+      ]
+    },
+    {
+      "id": "vargem-grande-paulista",
+      "ibgeCode": "3556453",
+      "polygons": 1,
+      "firestoreBytes": 39283,
+      "rings": 1,
+      "points": 584,
+      "jsonBytes": 30637,
+      "compatible": true,
+      "representative": [
+        -47.01470532484133,
+        -23.620887092801116
+      ]
+    }
+  ],
+  "overlaps": [],
+  "adjacent": [
+    [
+      "aruja",
+      "guarulhos"
+    ],
+    [
+      "aruja",
+      "itaquaquecetuba"
+    ],
+    [
+      "aruja",
+      "mogi-das-cruzes"
+    ],
+    [
+      "aruja",
+      "santa-isabel"
+    ],
+    [
+      "barueri",
+      "carapicuiba"
+    ],
+    [
+      "barueri",
+      "itapevi"
+    ],
+    [
+      "barueri",
+      "jandira"
+    ],
+    [
+      "barueri",
+      "osasco"
+    ],
+    [
+      "barueri",
+      "santana-de-parnaiba"
+    ],
+    [
+      "barueri",
+      "sao-paulo"
+    ],
+    [
+      "biritiba-mirim",
+      "guararema"
+    ],
+    [
+      "biritiba-mirim",
+      "mogi-das-cruzes"
+    ],
+    [
+      "biritiba-mirim",
+      "salesopolis"
+    ],
+    [
+      "caieiras",
+      "cajamar"
+    ],
+    [
+      "caieiras",
+      "franco-da-rocha"
+    ],
+    [
+      "caieiras",
+      "mairipora"
+    ],
+    [
+      "caieiras",
+      "sao-paulo"
+    ],
+    [
+      "cajamar",
+      "franco-da-rocha"
+    ],
+    [
+      "cajamar",
+      "pirapora-do-bom-jesus"
+    ],
+    [
+      "cajamar",
+      "santana-de-parnaiba"
+    ],
+    [
+      "cajamar",
+      "sao-paulo"
+    ],
+    [
+      "carapicuiba",
+      "cotia"
+    ],
+    [
+      "carapicuiba",
+      "jandira"
+    ],
+    [
+      "carapicuiba",
+      "osasco"
+    ],
+    [
+      "cotia",
+      "embu-das-artes"
+    ],
+    [
+      "cotia",
+      "itapecerica-da-serra"
+    ],
+    [
+      "cotia",
+      "itapevi"
+    ],
+    [
+      "cotia",
+      "jandira"
+    ],
+    [
+      "cotia",
+      "osasco"
+    ],
+    [
+      "cotia",
+      "sao-lourenco-da-serra"
+    ],
+    [
+      "cotia",
+      "sao-paulo"
+    ],
+    [
+      "cotia",
+      "taboao-da-serra"
+    ],
+    [
+      "cotia",
+      "vargem-grande-paulista"
+    ],
+    [
+      "diadema",
+      "sao-bernardo-do-campo"
+    ],
+    [
+      "diadema",
+      "sao-paulo"
+    ],
+    [
+      "embu-das-artes",
+      "itapecerica-da-serra"
+    ],
+    [
+      "embu-das-artes",
+      "sao-paulo"
+    ],
+    [
+      "embu-das-artes",
+      "taboao-da-serra"
+    ],
+    [
+      "embu-guacu",
+      "itapecerica-da-serra"
+    ],
+    [
+      "embu-guacu",
+      "juquitiba"
+    ],
+    [
+      "embu-guacu",
+      "sao-lourenco-da-serra"
+    ],
+    [
+      "embu-guacu",
+      "sao-paulo"
+    ],
+    [
+      "ferraz-de-vasconcelos",
+      "maua"
+    ],
+    [
+      "ferraz-de-vasconcelos",
+      "poa"
+    ],
+    [
+      "ferraz-de-vasconcelos",
+      "ribeirao-pires"
+    ],
+    [
+      "ferraz-de-vasconcelos",
+      "sao-paulo"
+    ],
+    [
+      "ferraz-de-vasconcelos",
+      "suzano"
+    ],
+    [
+      "francisco-morato",
+      "franco-da-rocha"
+    ],
+    [
+      "franco-da-rocha",
+      "mairipora"
+    ],
+    [
+      "guararema",
+      "mogi-das-cruzes"
+    ],
+    [
+      "guararema",
+      "salesopolis"
+    ],
+    [
+      "guararema",
+      "santa-isabel"
+    ],
+    [
+      "guarulhos",
+      "itaquaquecetuba"
+    ],
+    [
+      "guarulhos",
+      "mairipora"
+    ],
+    [
+      "guarulhos",
+      "santa-isabel"
+    ],
+    [
+      "guarulhos",
+      "sao-paulo"
+    ],
+    [
+      "itapecerica-da-serra",
+      "sao-lourenco-da-serra"
+    ],
+    [
+      "itapecerica-da-serra",
+      "sao-paulo"
+    ],
+    [
+      "itapevi",
+      "jandira"
+    ],
+    [
+      "itapevi",
+      "santana-de-parnaiba"
+    ],
+    [
+      "itapevi",
+      "vargem-grande-paulista"
+    ],
+    [
+      "itaquaquecetuba",
+      "mogi-das-cruzes"
+    ],
+    [
+      "itaquaquecetuba",
+      "poa"
+    ],
+    [
+      "itaquaquecetuba",
+      "sao-paulo"
+    ],
+    [
+      "itaquaquecetuba",
+      "suzano"
+    ],
+    [
+      "juquitiba",
+      "sao-lourenco-da-serra"
+    ],
+    [
+      "juquitiba",
+      "sao-paulo"
+    ],
+    [
+      "mairipora",
+      "sao-paulo"
+    ],
+    [
+      "maua",
+      "ribeirao-pires"
+    ],
+    [
+      "maua",
+      "santo-andre"
+    ],
+    [
+      "maua",
+      "sao-paulo"
+    ],
+    [
+      "mogi-das-cruzes",
+      "santa-isabel"
+    ],
+    [
+      "mogi-das-cruzes",
+      "santo-andre"
+    ],
+    [
+      "mogi-das-cruzes",
+      "suzano"
+    ],
+    [
+      "osasco",
+      "sao-paulo"
+    ],
+    [
+      "osasco",
+      "taboao-da-serra"
+    ],
+    [
+      "pirapora-do-bom-jesus",
+      "santana-de-parnaiba"
+    ],
+    [
+      "poa",
+      "sao-paulo"
+    ],
+    [
+      "poa",
+      "suzano"
+    ],
+    [
+      "ribeirao-pires",
+      "rio-grande-da-serra"
+    ],
+    [
+      "ribeirao-pires",
+      "santo-andre"
+    ],
+    [
+      "ribeirao-pires",
+      "suzano"
+    ],
+    [
+      "rio-grande-da-serra",
+      "santo-andre"
+    ],
+    [
+      "rio-grande-da-serra",
+      "suzano"
+    ],
+    [
+      "santana-de-parnaiba",
+      "sao-paulo"
+    ],
+    [
+      "santo-andre",
+      "sao-bernardo-do-campo"
+    ],
+    [
+      "santo-andre",
+      "sao-caetano-do-sul"
+    ],
+    [
+      "santo-andre",
+      "sao-paulo"
+    ],
+    [
+      "santo-andre",
+      "suzano"
+    ],
+    [
+      "sao-bernardo-do-campo",
+      "sao-caetano-do-sul"
+    ],
+    [
+      "sao-bernardo-do-campo",
+      "sao-paulo"
+    ],
+    [
+      "sao-caetano-do-sul",
+      "sao-paulo"
+    ],
+    [
+      "sao-paulo",
+      "taboao-da-serra"
+    ]
+  ],
+  "importCompatible": true,
+  "boundaryPolicy": "Shared boundaries are included by both municipalities in current backend; publication rejects multiple matches."
+}

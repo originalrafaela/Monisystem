@@ -16,3 +16,9 @@ node qa/migration-security.test.cjs
 node src/components/__tests__/publication.test.cjs
 
 node qa/startup.test.cjs
+
+node qa/login.test.cjs
+
+node qa/header.test.cjs
+
+node qa/brand-navigation.test.cjs

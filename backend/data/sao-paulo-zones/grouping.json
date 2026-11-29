@@ -1,0 +1,165 @@
+[
+  {
+    "id": "zona-sul",
+    "officialRegion": "Sul",
+    "officialCode": 5,
+    "subprefeituras": [
+      {
+        "code": "16",
+        "name": "CIDADE ADEMAR"
+      },
+      {
+        "code": "18",
+        "name": "M BOI MIRIM"
+      },
+      {
+        "code": "13",
+        "name": "IPIRANGA"
+      },
+      {
+        "code": "15",
+        "name": "JABAQUARA"
+      },
+      {
+        "code": "14",
+        "name": "SANTO AMARO"
+      },
+      {
+        "code": "17",
+        "name": "CAMPO LIMPO"
+      },
+      {
+        "code": "12",
+        "name": "VILA MARIANA"
+      },
+      {
+        "code": "20",
+        "name": "PARELHEIROS"
+      },
+      {
+        "code": "19",
+        "name": "CAPELA DO SOCORRO"
+      }
+    ]
+  },
+  {
+    "id": "zona-leste",
+    "officialRegion": "Leste",
+    "officialCode": 2,
+    "subprefeituras": [
+      {
+        "code": "25",
+        "name": "MOOCA"
+      },
+      {
+        "code": "28",
+        "name": "GUAIANASES"
+      },
+      {
+        "code": "32",
+        "name": "SAPOPEMBA"
+      },
+      {
+        "code": "24",
+        "name": "ITAIM PAULISTA"
+      },
+      {
+        "code": "23",
+        "name": "SAO MIGUEL"
+      },
+      {
+        "code": "27",
+        "name": "ITAQUERA"
+      },
+      {
+        "code": "30",
+        "name": "SAO MATEUS"
+      },
+      {
+        "code": "31",
+        "name": "CIDADE TIRADENTES"
+      },
+      {
+        "code": "29",
+        "name": "VILA PRUDENTE"
+      },
+      {
+        "code": "21",
+        "name": "PENHA"
+      },
+      {
+        "code": "26",
+        "name": "ARICANDUVA-FORMOSA-CARRAO"
+      },
+      {
+        "code": "22",
+        "name": "ERMELINO MATARAZZO"
+      }
+    ]
+  },
+  {
+    "id": "zona-oeste",
+    "officialRegion": "Oeste",
+    "officialCode": 4,
+    "subprefeituras": [
+      {
+        "code": "08",
+        "name": "LAPA"
+      },
+      {
+        "code": "10",
+        "name": "BUTANTA"
+      },
+      {
+        "code": "11",
+        "name": "PINHEIROS"
+      }
+    ]
+  },
+  {
+    "id": "zona-norte",
+    "officialRegion": "Norte",
+    "officialCode": 3,
+    "subprefeituras": [
+      {
+        "code": "06",
+        "name": "JACANA-TREMEMBE"
+      },
+      {
+        "code": "04",
+        "name": "CASA VERDE-LIMAO-CACHOEIRINHA"
+      },
+      {
+        "code": "01",
+        "name": "PERUS-ANHANGUERA"
+      },
+      {
+        "code": "02",
+        "name": "PIRITUBA-JARAGUA"
+      },
+      {
+        "code": "03",
+        "name": "FREGUESIA-BRASILANDIA"
+      },
+      {
+        "code": "05",
+        "name": "SANTANA-TUCURUVI"
+      },
+      {
+        "code": "07",
+        "name": "VILA MARIA-VILA GUILHERME"
+      }
+    ]
+  },
+  {
+    "id": "zona-central",
+    "officialRegion": "Centro",
+    "officialCode": 1,
+    "subprefeituras": [
+      {
+        "code": "09",
+        "name": "SE"
+      }
+    ]
+  }
+]

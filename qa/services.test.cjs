@@ -28,3 +28,23 @@ test('logout durante resolução da sessão não restaura sessão antiga', async
   await new Promise(r => setImmediate(r));
   assert.deepEqual(events, [null]); stop();
 });
+
+
+test('consulta pessoal e conta usam operações privadas sem escolher autor ou filtro geográfico', async () => {
+  const calls = [];
+  const page = { items: [{ id: 'legacy', title: null }], nextCursor: 'opaque', windowStart: 1, windowEnd: 1296000001 };
+  const account = { displayName: 'QA', email: 'qa@example.invalid', provider: 'google' };
+  const services = createFirebaseServices({}, { call: async (operation, input) => {
+    calls.push({ operation, input });
+    return { ok: true, value: operation === 'getOwnAccount' ? account : page };
+  } });
+  assert.deepEqual(await services.profile.getOwnAccount(), { ok: true, value: account });
+  assert.deepEqual(await services.reports.getOwnReports({ cursor: null, limit: 20 }), { ok: true, value: page });
+  await services.reports.getOwnReports({ cursor: 'opaque', limit: 20 });
+  assert.deepEqual(calls, [
+    { operation: 'getOwnAccount', input: undefined },
+    { operation: 'getOwnReports', input: { cursor: null, limit: 20 } },
+    { operation: 'getOwnReports', input: { cursor: 'opaque', limit: 20 } },
+  ]);
+  assert.equal(page.windowEnd - page.windowStart, 15 * 86400000);
+});

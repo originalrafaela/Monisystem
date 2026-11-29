@@ -3,10 +3,12 @@ import type { Backend } from './backend';
 import { ServiceError } from './core';
 
 /** Single dispatch table shared by legacy emulators and the Render HTTP server. */
-export async function dispatchOperation(backend: Backend, uid: string, body: unknown, displayName?: string): Promise<unknown> {
+export async function dispatchOperation(backend: Backend, uid: string, body: unknown, displayName?: string, email?: string): Promise<unknown> {
   const { operation, input } = z.object({ operation: z.string().max(80), input: z.unknown() }).strict().parse(body);
   switch (operation) {
     case 'ensureSession': return backend.ensureSession(uid, displayName);
+    case 'getOwnAccount': return backend.getOwnAccount({ ...(displayName === undefined ? {} : { name: displayName }), ...(email === undefined ? {} : { email }) });
+    case 'getOwnReports': return backend.getOwnReports(uid, input);
     case 'getOwnProfile': return backend.getOwnProfile(uid);
     case 'updateOwnProfile': return backend.updateOwnProfile(uid, input);
     case 'getPreferences': return backend.getPreferences(uid);

@@ -14,10 +14,11 @@ function location(bindings, timeout = false) {
   );
   return module.exports.currentLocation;
 }
-function bindings() { return { Accuracy: { High: 4 }, requestForegroundPermissionsAsync: async () => ({ granted: true }), hasServicesEnabledAsync: async () => true, getCurrentPositionAsync: async () => ({ coords: { latitude: -23.55, longitude: -46.63 } }) }; }
+function bindings() { return { Accuracy: { High: 4 }, getForegroundPermissionsAsync: async () => ({ granted: true, canAskAgain: true }), requestForegroundPermissionsAsync: async () => ({ granted: true }), hasServicesEnabledAsync: async () => true, getCurrentPositionAsync: async () => ({ coords: { latitude: -23.55, longitude: -46.63 } }) }; }
 test('permissão GPS negada nunca consulta coordenadas', async () => {
   const sdk = bindings(); let queried = false;
-  sdk.requestForegroundPermissionsAsync = async () => ({ granted: false, canAskAgain: false });
+  sdk.getForegroundPermissionsAsync = async () => ({ granted: false, canAskAgain: false });
+  sdk.requestForegroundPermissionsAsync = async () => { throw new Error('should not request blocked permission'); };
   sdk.getCurrentPositionAsync = async () => { queried = true; };
   await assert.rejects(location(sdk), /bloqueada/); assert.equal(queried, false);
 });
@@ -37,4 +38,11 @@ test('GPS sem resposta respeita timeout (relógio simulado)', async () => {
 });
 test('GPS aceito retorna apenas coordenadas da consulta', async () => {
   assert.deepEqual(await location(bindings())(), { latitude: -23.55, longitude: -46.63 });
+});
+
+test('permissão previamente concedida não exibe novo prompt do Android', async () => {
+  const sdk = bindings(); let prompts = 0;
+  sdk.getForegroundPermissionsAsync = async () => ({ granted: true, canAskAgain: true });
+  sdk.requestForegroundPermissionsAsync = async () => { prompts++; return { granted: true }; };
+  await location(sdk)(); await location(sdk)(); assert.equal(prompts, 0);
 });

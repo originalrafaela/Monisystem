@@ -5,7 +5,7 @@ import { dispatchOperation } from './operations';
 
 export interface ApiOptions {
   backend: Backend;
-  verifyToken(token: string): Promise<{ uid: string; name?: string }>;
+  verifyToken(token: string): Promise<{ uid: string; name?: string; email?: string }>;
   onRequest?: () => void;
 }
 const statuses = { unauthenticated: 401, forbidden: 403, 'invalid-input': 400, 'not-found': 404, conflict: 409, unavailable: 503 } as const;
@@ -33,7 +33,7 @@ export function createApiHandler(options: ApiOptions): (request: IncomingMessage
         requireThat(request.method === 'POST' && ['/api', '/api/upload'].includes(url.pathname), 'not-found', 'Rota indisponível.');
         const authorization = request.headers.authorization;
         requireThat(authorization && authorization.startsWith('Bearer ') && authorization.length <= 8192, 'unauthenticated', 'Sessão obrigatória.');
-        let identity: { uid: string; name?: string };
+        let identity: { uid: string; name?: string; email?: string };
         try { identity = await options.verifyToken(authorization.slice(7)); }
         catch { throw new ServiceError('unauthenticated', 'Sessão inválida.'); }
         requireThat(!!identity.uid && identity.uid.length <= 128, 'unauthenticated', 'Sessão inválida.');
@@ -50,7 +50,7 @@ export function createApiHandler(options: ApiOptions): (request: IncomingMessage
         const bytes = await readBody(request, 64 * 1024);
         let body: unknown;
         try { body = JSON.parse(bytes.toString('utf8')); } catch { throw new ServiceError('invalid-input', 'JSON inválido.'); }
-        return dispatchOperation(options.backend, identity.uid, body, identity.name);
+        return dispatchOperation(options.backend, identity.uid, body, identity.name, identity.email);
       });
       if (response.destroyed) return;
       if (outcome.ok && Buffer.isBuffer(outcome.value)) {

@@ -1,0 +1,14 @@
+{
+  "version": "android-header-20261109",
+  "sourceRoot": "/home/original0x100/\u00c1rea de trabalho/APS",
+  "sourceManifest": "qa/evidence/android-reconciliation/source-sha256.json",
+  "sourceManifestSha256": "5db01098c2b88a2864d9a086959292b49e81c17afa194b476d37432858b32b48",
+  "fileCount": 86,
+  "excludes": [
+    "credentials",
+    "environment files",
+    "generated builds",
+    "documentation"
+  ],
+  "nativeExecutionValidated": false
+}

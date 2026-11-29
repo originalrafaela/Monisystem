@@ -1,3 +1,4 @@
+import { LoginError } from './login-error';
 import type {
   AuthService, Session, ProfileService, ReportService, PhotoService, CatalogService,
   MetricsService, NotificationService, PhotoUpload,
@@ -21,10 +22,13 @@ export function createFirebaseServices(authDriver: AuthDriver, transport: Fireba
 } {
   const auth: AuthService = {
     async signInWithGoogle() {
+      try { await authDriver.signInWithGoogle(); }
+      catch (error) { return failure('unavailable', error instanceof LoginError ? error.message : 'Não foi possível concluir o login Google.'); }
       try {
-        await authDriver.signInWithGoogle();
-        return await transport.call<Session>('ensureSession');
-      } catch { return failure('unavailable', 'Não foi possível concluir o login Google.'); }
+        const result = await transport.call<Session>('ensureSession');
+        if (!result.ok) return failure(result.error.code, `Autenticação concluída; não foi possível abrir a sessão na API. ${result.error.message}`);
+        return result;
+      } catch { return failure('unavailable', 'Autenticação concluída; não foi possível abrir a sessão na API. Tente novamente.'); }
     },
     async signOut() {
       try { await authDriver.signOut(); return { ok: true, value: undefined }; }
@@ -43,12 +47,14 @@ export function createFirebaseServices(authDriver: AuthDriver, transport: Fireba
     },
   };
   const profile: ProfileService = {
+    getOwnAccount: () => transport.call('getOwnAccount'),
     getOwnProfile: () => transport.call('getOwnProfile'),
     updateOwnProfile: input => transport.call('updateOwnProfile', input),
     getPreferences: () => transport.call('getPreferences'),
     savePreferences: input => transport.call('savePreferences', input),
   };
   const reports: ReportService = {
+    getOwnReports: query => transport.call('getOwnReports', query),
     create: input => transport.call('createReport', input),
     getFeed: query => transport.call('getFeed', query),
     getIncidentReports: (incidentId, cursor) => transport.call('getIncidentReports', { incidentId, cursor }),
