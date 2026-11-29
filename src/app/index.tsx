@@ -20,8 +20,6 @@ export default function HomeScreen() {
   return <Screen compact><View style={{ gap: 8 }}><LoginArtwork /><Text style={[ui.body, { textAlign: 'center' }]}>Sua cidade, nosso cuidado.</Text></View>{demo && <DemoBanner />}
     <View style={ui.card}>
     <Button title="Entrar com Google" disabled={loading || !services} loading={busy || loading} onPress={() => void login()} />
-    {loading && <Text accessibilityLiveRegion="polite" style={ui.caption}>Verificando sua sessão…</Text>}
-    {busy && <Text accessibilityLiveRegion="polite" style={ui.caption}>Entrando com Google…</Text>}
     <Text style={ui.caption}>Acompanhe trânsito, alagamentos e infraestrutura. Compartilhe relatos para ajudar quem está por perto.</Text>
     {demo && <Button title={entered ? 'Continuar demonstração' : 'Explorar demonstração'} secondary onPress={enter} />}
     {!!configurationError && <Text accessibilityLiveRegion="polite" style={ui.notice}>{configurationError}</Text>}
