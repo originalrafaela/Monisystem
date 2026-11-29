@@ -30,6 +30,17 @@ test('publicação incompleta não chama upload; câmera/GPS negados exibem erro
   await ui.press('Obter minha posição para conferir'); assert.match(ui.text(), /GPS indisponível/);
   assert.equal(ui.find('title', 'Abrir câmera').disabled, false);
 });
+test('publicação oferece recuperação quando o catálogo retorna vazio', async () => {
+  const mobile = state({});
+  const categories = mobile.categories;
+  mobile.categories = [];
+  mobile.refreshCatalog = async () => { mobile.categories = categories; };
+  const ui = screen('publicar', mobile);
+  assert.equal(ui.find('title', 'Publicar').disabled, true);
+  assert.match(ui.text(), /Categorias oficiais indisponíveis/);
+  await ui.press('Recarregar categorias');
+  assert.equal(ui.find('title', 'Publicar').disabled, false);
+});
 async function fill(ui) {
   await ui.press('Abrir câmera'); await ui.press('Enchente');
   ui.change('Descrição da ocorrência', 'Alagamento sintético para QA');

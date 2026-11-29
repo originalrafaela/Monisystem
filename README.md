@@ -31,7 +31,7 @@ JDK compatível com o Gradle gerado pelo Expo. O arquivo `.nvmrc` seleciona Node
 ```bash
 nvm install
 nvm use
-npm install
+npm ci
 npm run check:structure
 npm run check
 npx expo install --check
@@ -57,6 +57,35 @@ Após instalado, o desenvolvimento pode usar `npx expo start --dev-client`.
 O projeto usa Expo Router com entrada `expo-router/entry` e rotas em `src/app`.
 O identificador Android provisório é `com.monisystem.app`; confirme sua titularidade
 antes de registrar OAuth/Firebase ou distribuir o aplicativo.
+
+No Windows, use Node 22 LTS, JDK 17 para o build Android e Android Studio
+com SDK Platform 36, Platform-Tools, Build-Tools e Android Emulator. Em
+**Device Manager**, crie e inicie um AVD com imagem **Google Play**. Confirme
+com `adb devices` que ele está pronto. Em PowerShell, rode
+`Copy-Item .env.example .env.local` e ajuste o endpoint se necessário.
+Coloque na raiz o `google-services.json` do aplicativo Android do Firebase.
+Rode `npm run android` para compilar e instalar. Use o development build
+para validar Google, câmera e GPS.
+Se o login Google falhar, confira o certificado usado pelo build com
+`cd android`, `./gradlew.bat signingReport` e `cd ..`. No Firebase Console,
+abra **Configurações do projeto → Seus aplicativos → com.monisystem.app** e
+compare SHA-1 e SHA-256 com a variante instalada. Ative o provedor Google
+em **Authentication → Sign-in method**, baixe novamente o JSON se editar o
+cadastro e recompile. Use na variável `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID`
+o cliente OAuth do tipo Web do mesmo projeto.
+
+Se o botão **Publicar** estiver desativado por falta de categorias, toque em
+**Recarregar categorias**. Se elas continuarem indisponíveis, a API precisa
+retornar o catálogo oficial do Firestore. Após uma falha de rede durante o
+envio, use **Confirmar envio anterior** na mesma tela para reutilizar a
+publicação pendente.
+
+Para homologar, entre com Google, autorize câmera e GPS, tire uma foto,
+selecione categoria e confirme as coordenadas de um ponto coberto pelo catálogo.
+Publique, vá ao feed com GPS a até 5 km do ponto, abra a ocorrência e confira
+a foto. No Firestore, verifique o documento em `reports` e seu vínculo com
+`incidents`. Reabra o aplicativo e confirme a sessão e o relato antes de
+testar o logout.
 
 ### Ambiente Linux da preparação
 

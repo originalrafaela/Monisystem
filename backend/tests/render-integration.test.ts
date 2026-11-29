@@ -206,4 +206,47 @@ test('Render HTTP + Firebase emulators + private Supabase REST fixture', async t
     const body = await response.json() as { ok: boolean };
     assert.equal(body.ok, true);
   });
+  await t.test('HTTP publication persists once and can be read with its private photo from the feed', async () => {
+    const signup = await fetch('http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1/accounts:signUp?key=emulator-only', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ returnSecureToken: true }),
+    });
+    assert.equal(signup.status, 200);
+    const { idToken, localId } = await signup.json() as { idToken: string; localId: string };
+    const Authorization = `Bearer ${idToken}`;
+    const call = (operation: string, input: unknown) => fetch(endpoint, {
+      method: 'POST', headers: { Authorization, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ operation, input }),
+    });
+    async function value<T>(operation: string, input: unknown): Promise<T> {
+      const response = await call(operation, input);
+      const result = await response.json() as { ok: boolean; value: T };
+      assert.equal(response.status, 200, JSON.stringify(result));
+      assert.equal(result.ok, true);
+      return result.value;
+    }
+    const { uploadId, stagingPath } = await value<{ uploadId: string; stagingPath: string }>('reservePhoto', { purpose: 'report' });
+    const uploaded = await fetch(endpoint + '/upload?path=' + encodeURIComponent(stagingPath), {
+      method: 'POST', headers: { Authorization, 'Content-Type': 'image/jpeg' }, body: new Uint8Array(jpeg),
+    });
+    assert.equal(uploaded.status, 200);
+    await value('completePhoto', { uploadId });
+    const input = { title: 'Ocorrência QA', description: 'Publicação HTTP de teste', idempotencyKey: 'http-publication-e2e',
+      categoryId: 'flood', location: center, photoUploadId: uploadId };
+    const publication = await value<Awaited<ReturnType<Backend['createReport']>>>('createReport', input);
+    assert.deepEqual(await value('createReport', input), publication);
+    const stored = await db.doc(`reports/${publication.id}`).get();
+    assert.equal(stored.get('ownerUid'), localId);
+    assert.equal(stored.get('title'), input.title);
+    assert.equal(stored.get('regionId'), 'test-region');
+    assert.deepEqual(stored.get('location'), center);
+    assert.equal((await db.collection('reports').where('ownerUid', '==', localId).get()).size, 1);
+    const page = await value<Awaited<ReturnType<Backend['getFeed']>>>('getFeed', feed);
+    assert.ok(page.items.some(item => item.id === publication.incidentId));
+    const details = await value<Awaited<ReturnType<Backend['getIncidentReports']>>>('getIncidentReports', { incidentId: publication.incidentId, cursor: null });
+    assert.ok(details.items.some(item => item.id === publication.id));
+    const response = await call('readPhoto', { storagePath: publication.photo.storagePath });
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get('content-type'), 'image/jpeg');
+    assert.ok((await response.arrayBuffer()).byteLength > 0);
+  });
 });

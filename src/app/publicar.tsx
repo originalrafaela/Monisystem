@@ -9,7 +9,7 @@ import { categoryIds, categoryLabels } from '../components/demo-data';
 import { PublicationAttempt, validateCoordinates } from '../components/publication';
 import { colors, ui } from '../components/theme';
 export default function PublishScreen() {
-  const { services, demo, entered, categories, reportPublished } = useMobile();
+  const { services, demo, entered, categories, catalogError, refreshCatalog, reportPublished } = useMobile();
   const [category, setCategory] = useState<CategoryId | null>(null);
   const [description, setDescription] = useState('');
   const [photo, setPhoto] = useState<string | null>(null);
@@ -45,7 +45,6 @@ export default function PublishScreen() {
       setMessage('Escolha a categoria, escreva pelo menos 10 caracteres, capture uma foto e confirme coordenadas válidas para o local do relato.'); return;
     }
     if (!services || !entered || !attempt) { setMessage('Publicação requer login e serviços reais conectados. Nenhuma ocorrência foi enviada.'); return; }
-    if (actionLock.current) return;
     actionLock.current = true; setBusy(true); setMessage('');
     try {
       await attempt.submit({ photoUri: photo, description, categoryId: category, location });
@@ -63,6 +62,8 @@ export default function PublishScreen() {
     <TextInput accessibilityLabel="Latitude da ocorrência" editable={!readOnly} value={latitude} placeholderTextColor={colors.muted} selectionColor={colors.accent} placeholder="Latitude, exemplo -23.55" style={ui.input} onChangeText={value => { setLatitude(value); setConfirmed(false); }} />
     <TextInput accessibilityLabel="Longitude da ocorrência" editable={!readOnly} value={longitude} placeholderTextColor={colors.muted} selectionColor={colors.accent} placeholder="Longitude, exemplo -46.63" style={ui.input} onChangeText={value => { setLongitude(value); setConfirmed(false); }} />
     <Button title={confirmed ? 'Local do relato confirmado ✓' : 'Confirmar que este é o local do relato'} selected={confirmed} secondary={!confirmed} disabled={readOnly} onPress={() => setConfirmed(!confirmed)} />
-    <Button title={locked ? 'Confirmar envio anterior' : 'Publicar'} disabled={demo || !categories.length} loading={busy} onPress={() => void publish()} />{!!message && <Text accessibilityLiveRegion="polite" style={ui.body}>{message}</Text>}
+    {!demo && !categories.length && <Text style={ui.notice} accessibilityLiveRegion="polite">{catalogError || 'Categorias oficiais indisponíveis. Recarregue o catálogo para publicar.'}</Text>}
+    {!demo && (!categories.length || catalogError) && <Button title="Recarregar categorias" secondary disabled={busy} onPress={() => void refreshCatalog()} />}
+    <Button title={locked ? 'Confirmar envio anterior' : 'Publicar'} disabled={demo || (!locked && !categories.length)} loading={busy} onPress={() => void publish()} />{!!message && <Text accessibilityLiveRegion="polite" style={ui.body}>{message}</Text>}
   </View></Screen>;
 }
