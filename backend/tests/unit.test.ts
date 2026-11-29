@@ -29,21 +29,25 @@ test('region polygon excludes holes', () => {
 });
 test('native auth exchanges Google token and restores SDK session observer', async () => {
   const calls: string[] = [];
-  const driver = createNativeAuthDriver({ googleSignIn: async () => 'google-token', firebaseSignIn: async token => { calls.push(token); }, firebaseSignOut: async () => { calls.push('logout'); }, googleSignOut: async () => { throw Error('offline'); }, idToken: async () => 'firebase-token', observe: listener => { listener('uid'); return () => calls.push('unsubscribe'); } });
-  await driver.signInWithGoogle(); assert.deepEqual(calls, ['google-token']);
+  const driver = createNativeAuthDriver({ googleSignIn: async () => 'google-token', firebaseSignIn: async token => { calls.push(token); return 'uid'; }, firebaseSignOut: async () => { calls.push('logout'); }, googleSignOut: async () => { throw Error('offline'); }, idToken: async () => 'firebase-token', observe: listener => { listener('uid'); return () => calls.push('unsubscribe'); } });
+  assert.equal(await driver.signInWithGoogle(), 'uid'); assert.deepEqual(calls, ['google-token']);
   assert.equal(await driver.getIdToken(), 'firebase-token');
   const stop = driver.observeUser(uid => assert.equal(uid, 'uid')); stop();
   await driver.signOut(); assert.deepEqual(calls, ['google-token', 'unsubscribe', 'logout']);
 });
-test('session observer ignores late response after signout', async () => {
+test('session observer follows Firebase without a backend request', () => {
   let observe: (uid: string | null) => void = () => {};
-  let resolve: () => void = () => {};
-  const auth: AuthDriver = { signInWithGoogle: async () => {}, signOut: async () => {}, getIdToken: async () => null, observeUser(listener) { observe = listener; return () => {}; } };
-  const transport = { call: () => new Promise<unknown>(r => { resolve = () => r({ ok: true, value: { uid: 'uid', publicProfileId: 'public' } }); }), upload: async () => ({ ok: true, value: undefined }) } as unknown as FirebaseTransport;
+  const auth = { observeUser(listener: typeof observe) { observe = listener; return () => {}; } } as AuthDriver;
+  const transport: FirebaseTransport = {
+    async call() { throw Error('Unexpected API request'); },
+    async upload() { throw Error('Unexpected upload'); },
+  };
   const sessions: unknown[] = [];
-  const stop = createFirebaseServices(auth, transport).auth.observeSession(s => sessions.push(s));
-  observe('uid'); observe(null); resolve();
-  await Promise.resolve(); assert.deepEqual(sessions, [null]); stop();
+  const stop = createFirebaseServices(auth, transport).auth.observeSession(session => sessions.push(session));
+  observe('uid');
+  observe(null);
+  assert.deepEqual(sessions, [{ uid: 'uid' }, null]);
+  stop();
 });
 test('upload failure discards reservation and never completes publication', async () => {
   const calls: string[] = [];
@@ -82,7 +86,7 @@ test('environment configuration refuses mixed emulator/remote setup and missing 
 test('cancelled Google login never creates Firebase credentials', async () => {
   let exchanged = false;
   const driver = createNativeAuthDriver({ googleSignIn: async () => null,
-    firebaseSignIn: async () => { exchanged = true; }, firebaseSignOut: async () => {},
+    firebaseSignIn: async () => { exchanged = true; return 'uid'; }, firebaseSignOut: async () => {},
     googleSignOut: async () => {}, idToken: async () => null, observe: () => () => {},
   });
   await assert.rejects(() => driver.signInWithGoogle());

@@ -1,13 +1,13 @@
 import { LoginError } from './login-error';
 import type {
-  AuthService, Session, ProfileService, ReportService, PhotoService, CatalogService,
+  AuthService, ProfileService, ReportService, PhotoService, CatalogService,
   MetricsService, NotificationService, PhotoUpload,
 } from '../contracts';
 import type { Result, ServiceErrorCode } from '../../types/result';
 
 /** Native SDK binding belongs to the app composition, not to screens or domain. */
 export interface AuthDriver {
-  signInWithGoogle(): Promise<void>;
+  signInWithGoogle(): Promise<string>;
   signOut(): Promise<void>;
   getIdToken(): Promise<string | null>;
   observeUser(listener: (uid: string | null) => void): () => void;
@@ -22,28 +22,19 @@ export function createFirebaseServices(authDriver: AuthDriver, transport: Fireba
 } {
   const auth: AuthService = {
     async signInWithGoogle() {
-      try { await authDriver.signInWithGoogle(); }
-      catch (error) { return failure('unavailable', error instanceof LoginError ? error.message : 'Não foi possível concluir o login Google.'); }
       try {
-        const result = await transport.call<Session>('ensureSession');
-        if (!result.ok) return failure(result.error.code, `Autenticação concluída; não foi possível abrir a sessão na API. ${result.error.message}`);
-        return result;
-      } catch { return failure('unavailable', 'Autenticação concluída; não foi possível abrir a sessão na API. Tente novamente.'); }
+        const uid = await authDriver.signInWithGoogle();
+        return { ok: true, value: { uid } };
+      } catch (error) {
+        return failure('unavailable', error instanceof LoginError ? error.message : 'Não foi possível concluir o login Google.');
+      }
     },
     async signOut() {
       try { await authDriver.signOut(); return { ok: true, value: undefined }; }
       catch { return failure('unavailable', 'Não foi possível encerrar a sessão.'); }
     },
     observeSession(listener) {
-      let active = true; let generation = 0;
-      const stop = authDriver.observeUser(uid => {
-        const version = ++generation;
-        if (!uid) { if (active) listener(null); return; }
-        void transport.call<Session>('ensureSession').then(result => {
-          if (active && generation === version) listener(result.ok ? result.value : null);
-        }).catch(() => { if (active && generation === version) listener(null); });
-      });
-      return () => { active = false; generation++; stop(); };
+      return authDriver.observeUser(uid => listener(uid === null ? null : { uid }));
     },
   };
   const profile: ProfileService = {

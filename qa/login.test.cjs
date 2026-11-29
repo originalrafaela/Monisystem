@@ -11,7 +11,7 @@ function fixture({ google, firebase, call } = {}) {
   const events = [];
   const driver = createNativeAuthDriver({
     googleSignIn: async () => { events.push('google'); return google ? google() : 'synthetic-token'; },
-    firebaseSignIn: async () => { events.push('firebase'); if (firebase) await firebase(); },
+    firebaseSignIn: async () => { events.push('firebase'); if (firebase) await firebase(); return 'synthetic-uid'; },
   });
   return { events, services: createFirebaseServices(driver, { call: async operation => { events.push(operation); return call ? call() : { ok: true, value: { uid: 'synthetic-uid' } }; } }) };
 }
@@ -40,22 +40,14 @@ test('erro Firebase é localizado após Google e não chama API', async () => {
   assert.match(result.error.message, /Firebase/); assert.doesNotMatch(result.error.message, /SECRET|qa@example/);
   assert.deepEqual(f.events, ['google', 'firebase']);
 });
-test('API indisponível após autenticação não é apresentada como falha Google', async () => {
-  const f = fixture({ call: () => ({ ok: false, error: { code: 'unavailable', message: 'Servidor indisponível.' } }) });
+test('API indisponível não impede login Firebase', async () => {
+  const f = fixture({ call: () => { throw Error('Servidor indisponível.'); } });
   const result = await f.services.auth.signInWithGoogle();
-  assert.match(result.error.message, /Autenticação concluída.*API/);
-  assert.deepEqual(f.events, ['google', 'firebase', 'ensureSession']);
+  assert.deepEqual(result, { ok: true, value: { uid: 'synthetic-uid' } });
+  assert.deepEqual(f.events, ['google', 'firebase']);
 });
 test('falha desconhecida do SDK não expõe tokens ou email', async () => {
   const f = fixture({ google: () => { throw Error(sensitive); } });
   const result = await f.services.auth.signInWithGoogle();
   assert.match(result.error.message, /etapa Google/); assert.doesNotMatch(result.error.message, /SECRET|qa@example/);
-});
-
-test('exceção inesperada da API permanece na etapa correta e não vaza mensagem sensível', async () => {
-  const f = fixture({ call: () => { throw Error(sensitive); } });
-  const result = await f.services.auth.signInWithGoogle();
-  assert.equal(result.ok, false); assert.match(result.error.message, /Autenticação concluída.*API/);
-  assert.doesNotMatch(result.error.message, /SECRET|qa@example/);
-  assert.deepEqual(f.events, ['google', 'firebase', 'ensureSession']);
 });

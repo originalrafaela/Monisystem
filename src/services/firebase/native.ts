@@ -25,7 +25,10 @@ export function createAndroidFirebaseServices(config: Pick<FirebaseClientConfigu
       if (!response.data.idToken) throw { code: 'NO_ID_TOKEN' };
       return response.data.idToken;
     },
-    async firebaseSignIn(token) { await signInWithCredential(auth, GoogleAuthProvider.credential(token)); },
+    async firebaseSignIn(token) {
+      const credential = await signInWithCredential(auth, GoogleAuthProvider.credential(token));
+      return credential.user.uid;
+    },
     async firebaseSignOut() { await signOut(auth); },
     async googleSignOut() { await GoogleSignin.signOut(); },
     async idToken() { return auth.currentUser ? getIdToken(auth.currentUser) : null; },

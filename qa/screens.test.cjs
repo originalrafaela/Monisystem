@@ -6,7 +6,7 @@ const failure = { ok: false, error: { code: 'unavailable', message: 'Rede indisp
 const preferences = () => ({ priorityCategoryIds: [], followedCategoryIds: [], followedRegionIds: [], notificationsEnabled: false });
 function state(services) { return { services, currentLocation: services?.currentLocation || (async () => ({ latitude: -23.55, longitude: -46.63 })), demo: !services, entered: true, enter() {}, preferences: preferences(), setPreferences() {}, incidents: [], revision: 0, rememberIncidents() {}, reportPublished() {}, categories: [{ id: 'traffic', label: 'Trânsito' }, { id: 'accident', label: 'Acidente' }, { id: 'waterlogging', label: 'Alagamento' }, { id: 'flood', label: 'Enchente' }], regions: [], refreshCatalog: async () => {} }; }
 
-test('login cancelado/falho não navega; sucesso navega', async () => {
+test('login falho mantém a tela e login bem-sucedido libera as rotas autenticadas', async () => {
   let entered = 0;
   const mobile = state({ auth: { signInWithGoogle: async () => failure } });
   mobile.enter = () => entered++;
@@ -16,7 +16,7 @@ test('login cancelado/falho não navega; sucesso navega', async () => {
   assert.match(ui.text(), /Rede indisponível/);
   mobile.services.auth.signInWithGoogle = async () => ok({ uid: 'qa' });
   await ui.press('Entrar com Google');
-  assert.deepEqual(ui.routes, ['/ocorrencias']); assert.equal(entered, 1);
+  assert.deepEqual(ui.routes, []); assert.equal(entered, 1);
 });
 test('publicação incompleta não chama upload; câmera/GPS negados exibem erro recuperável', async () => {
   let uploads = 0;

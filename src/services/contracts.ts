@@ -6,7 +6,6 @@ import type { Page, Result } from '../types/result';
 
 export interface Session {
   readonly uid: string;
-  readonly publicProfileId: string;
 }
 
 export interface AuthService {

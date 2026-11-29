@@ -4,7 +4,7 @@ import type { AuthDriver } from './index';
 /** Small ports allow race/error tests without loading Android native modules in Node. */
 export interface NativeAuthBindings {
   googleSignIn(): Promise<string | null>;
-  firebaseSignIn(idToken: string): Promise<void>;
+  firebaseSignIn(idToken: string): Promise<string>;
   firebaseSignOut(): Promise<void>;
   googleSignOut(): Promise<void>;
   idToken(): Promise<string | null>;
@@ -17,7 +17,7 @@ export function createNativeAuthDriver(bindings: NativeAuthBindings): AuthDriver
       try { token = await bindings.googleSignIn(); }
       catch (error) { throw loginError('google', error); }
       if (!token) throw new LoginError('google', 'cancelled', 'Login Google cancelado.');
-      try { await bindings.firebaseSignIn(token); }
+      try { return await bindings.firebaseSignIn(token); }
       catch (error) { throw loginError('firebase', error); }
     },
     async signOut() {

@@ -65,18 +65,26 @@ export function MobileProvider({ children, services: suppliedServices }: PropsWi
   }, [suppliedServices, demo, capturePhoto]);
   useEffect(() => {
     if (!services) return;
-    try { return services.auth.observeSession(session => {
-      const uid = session?.uid ?? null;
-      if (previousUid.current !== uid) {
-        previousUid.current = uid;
-        setSessionEpoch(value => value + 1);
-        setIncidents([]); setPreferences(emptyPreferences); lastPosition.current = null; positionFlight.current = null;
-        capture.current?.reject(new Error('Sessão alterada.')); capture.current = null; setCameraOpen(false);
-        setRevision(value => value + 1);
-      }
-      setEntered(session !== null); setLoading(false);
-    }); }
-    catch { setConfigurationError('Não foi possível observar a sessão Firebase.'); setLoading(false); }
+    const restoreTimer = setTimeout(() => setLoading(false), 12_000);
+    try {
+      const stop = services.auth.observeSession(session => {
+        clearTimeout(restoreTimer);
+        const uid = session?.uid ?? null;
+        if (previousUid.current !== uid) {
+          previousUid.current = uid;
+          setSessionEpoch(value => value + 1);
+          setIncidents([]); setPreferences(emptyPreferences); lastPosition.current = null; positionFlight.current = null;
+          capture.current?.reject(new Error('Sessão alterada.')); capture.current = null; setCameraOpen(false);
+          setRevision(value => value + 1);
+        }
+        setEntered(session !== null); setLoading(false);
+      });
+      return () => { clearTimeout(restoreTimer); stop(); };
+    } catch {
+      clearTimeout(restoreTimer);
+      setConfigurationError('Não foi possível observar a sessão Firebase.');
+      setLoading(false);
+    }
   }, [services]);
   const refreshCatalog = useCallback(async () => {
     if (!services) return;

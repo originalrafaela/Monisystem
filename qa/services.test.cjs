@@ -18,17 +18,18 @@ test('falha de rede vira resultado indisponível', async () => {
   const service = createHttpTransport({ endpoint: 'http://127.0.0.1:5001/demo-monisystem/api', auth: { getIdToken: async () => 'synthetic' }, fetch: async () => { throw new Error('offline'); } });
   assert.equal((await service.call('getFeed')).error.code, 'unavailable');
 });
-test('logout durante resolução da sessão não restaura sessão antiga', async () => {
-  let observe, resolve;
+test('sessão restaurada e logout seguem o Firebase sem aguardar a API', () => {
+  let observe;
   const events = [];
-  const services = createFirebaseServices({ observeUser: fn => { observe = fn; return () => {}; } }, { call: () => new Promise(r => { resolve = r; }) });
+  const services = createFirebaseServices({
+    observeUser: fn => { observe = fn; return () => {}; },
+  }, { call: () => { assert.fail('O observador não deve chamar a API.'); } });
   const stop = services.auth.observeSession(value => events.push(value));
-  observe('qa-user'); observe(null);
-  resolve({ ok: true, value: { uid: 'qa-user', publicProfileId: 'qa-profile' } });
-  await new Promise(r => setImmediate(r));
-  assert.deepEqual(events, [null]); stop();
+  observe('qa-user');
+  observe(null);
+  assert.deepEqual(events, [{ uid: 'qa-user' }, null]);
+  stop();
 });
-
 
 test('consulta pessoal e conta usam operações privadas sem escolher autor ou filtro geográfico', async () => {
   const calls = [];
