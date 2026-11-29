@@ -44,14 +44,14 @@ test('ilustração usa download.png real com contain e preserva proporção em d
  fs.writeFileSync(path.join(__dirname,'evidence/login-artwork/dimensions.json'),JSON.stringify({method:'component props and geometry, not physical rendering',intrinsicPixels:[imageWidth,imageHeight],measurements},null,2));
 });
 test('login compacto apresenta ilustração e ação Google antes do texto secundário', async()=>{
- const mobile={services:{auth:{signInWithGoogle:async()=>({ok:true,value:{uid:'qa'}})}},entered:false,enter(){},demo:false,loading:false};
+ const mobile={services:{auth:{signInWithGoogle:async()=>({ok:true,value:{uid:'qa'}})}},entered:false,enter(){mobile.entered=true;},demo:false,loading:false};
  const ui=screen('index',mobile);
  assert.equal(ui.nodes()[0].props.compact,true);
  const nodes=ui.nodes();assert.ok(nodes.some(n=>n.type==='LoginArtwork'));assert.equal(nodes.some(n=>n.type==='BrandLogo'),false);
  const action=nodes.findIndex(n=>n.props?.title==='Entrar com Google');
  const description=nodes.findIndex(n=>typeof n.props?.children==='string'&&n.props.children.startsWith('Acompanhe trânsito'));
  assert.ok(action>=0&&description>action);
- await ui.press('Entrar com Google');assert.deepEqual(ui.routes,['/ocorrencias']);
+ await ui.press('Entrar com Google');assert.equal(mobile.entered,true);
 });
 test('histórico preserva estados vazios de relatos e indicadores após selecionar região',async()=>{
  const ok=value=>({ok:true,value});
