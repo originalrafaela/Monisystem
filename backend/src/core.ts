@@ -48,11 +48,12 @@ export class ServiceError extends Error {
 export function requireThat(condition: unknown, code: ServiceErrorCode, message: string): asserts condition {
   if (!condition) throw new ServiceError(code, message);
 }
-export async function result<T>(work: () => Promise<T>): Promise<Result<T>> {
+export async function result<T>(work: () => Promise<T>, onUnexpectedError?: (error: unknown) => void): Promise<Result<T>> {
   try { return { ok: true, value: await work() }; }
   catch (error) {
     if (error instanceof ServiceError) return { ok: false, error: { code: error.code, message: error.message } };
     if (error instanceof z.ZodError) return { ok: false, error: { code: 'invalid-input', message: 'Entrada inválida.' } };
+    onUnexpectedError?.(error);
     return { ok: false, error: { code: 'unavailable', message: 'Serviço temporariamente indisponível.' } };
   }
 }

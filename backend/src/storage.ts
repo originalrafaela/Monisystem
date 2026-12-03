@@ -10,7 +10,7 @@ export interface PhotoSaveOptions {
 /** Structural port also accepts the legacy Firebase emulator Bucket. No public URL API. */
 export interface PhotoBucket {
   file(path: string): {
-    getMetadata(): Promise<[PhotoMetadata, ...unknown[]]>;
+    getMetadata?(): Promise<[PhotoMetadata, ...unknown[]]>;
     download(): Promise<[Buffer, ...unknown[]]>;
     save(bytes: Buffer, options: PhotoSaveOptions): Promise<unknown>;
     delete(options: { ignoreNotFound: boolean }): Promise<unknown>;
@@ -85,11 +85,6 @@ export class SupabasePhotoBucket implements PhotoBucket {
       return [Buffer.concat(chunks)];
     };
     return {
-      async getMetadata() {
-        const [bytes] = await download();
-        // Actual image bytes are decoded by sharp; MIME here does not grant image validity.
-        return [{ size: bytes.length, contentType: 'image/jpeg' }];
-      },
       download,
       save: async (bytes, options) => {
         ready(); requireThat(bytes.length > 0 && bytes.length <= MAX_PHOTO_BYTES, 'invalid-input', 'Foto excede o limite.');

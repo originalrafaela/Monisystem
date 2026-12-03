@@ -222,10 +222,13 @@ export class Backend {
     if (upload.status === 'ready') return { uploadId, photo: photoSchema.parse(upload.photo) };
     try {
       const file = this.bucket.file(upload.stagingPath);
-      const [metadata] = await file.getMetadata();
-      requireThat(Number(metadata.size) > 0 && Number(metadata.size) <= MAX_PHOTO_BYTES, 'invalid-input', 'Tamanho de imagem inválido.');
-      requireThat(['image/jpeg', 'image/png', 'image/webp'].includes(metadata.contentType ?? ''), 'invalid-input', 'Tipo de imagem inválido.');
+      if (file.getMetadata) {
+        const [metadata] = await file.getMetadata();
+        requireThat(Number(metadata.size) > 0 && Number(metadata.size) <= MAX_PHOTO_BYTES, 'invalid-input', 'Tamanho de imagem inválido.');
+        requireThat(['image/jpeg', 'image/png', 'image/webp'].includes(metadata.contentType ?? ''), 'invalid-input', 'Tipo de imagem inválido.');
+      }
       const [bytes] = await file.download();
+      requireThat(bytes.length > 0 && bytes.length <= MAX_PHOTO_BYTES, 'invalid-input', 'Tamanho de imagem inválido.');
       const decoder = sharp(bytes, { limitInputPixels: 24_000_000, animated: false });
       const meta = await decoder.metadata();
       requireThat(['jpeg', 'png', 'webp'].includes(meta.format ?? '') && (meta.pages ?? 1) === 1, 'invalid-input', 'Formato inválido.');
@@ -237,8 +240,8 @@ export class Backend {
         requireThat(current.get('status') === 'processing' && millis(current.get('expiresAt')) > this.now(), 'conflict', 'Upload expirado durante processamento.');
         tx.update(ref, { status: 'ready', photo });
       });
-      // A staging-delete failure does not invalidate a committed ready image. Cleanup retries it.
-      try { await file.delete({ ignoreNotFound: true }); } catch { /* tracked by upload reservation */ }
+      // Retention cleanup can retry using the staging path stored in the reservation.
+      void file.delete({ ignoreNotFound: true }).catch(() => {});
       return { uploadId, photo };
     } catch (error) {
       await this.db.runTransaction(async tx => {

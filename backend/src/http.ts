@@ -27,6 +27,9 @@ export function createApiHandler(options: ApiOptions): (request: IncomingMessage
     response.setHeader('Cache-Control', 'no-store');
     response.setHeader('X-Content-Type-Options', 'nosniff');
     void (async () => {
+      const startedAt = Date.now();
+      let stage = 'request';
+      let grpcCode: number | undefined;
       const outcome = await result(async () => {
         const url = new URL(request.url ?? '/', 'http://localhost');
         if (request.method === 'GET' && url.pathname === '/healthz' && !url.search) return { status: 'ready' };
@@ -40,6 +43,7 @@ export function createApiHandler(options: ApiOptions): (request: IncomingMessage
         options.onRequest?.();
         const contentType = request.headers['content-type']?.split(';')[0]?.trim().toLowerCase();
         if (url.pathname === '/api/upload') {
+          stage = 'uploadPhoto';
           requireThat(url.searchParams.getAll('path').length === 1 && [...url.searchParams.keys()].every(key => key === 'path'), 'invalid-input', 'Reserva inválida.');
           requireThat(contentType && ['image/jpeg', 'image/png', 'image/webp'].includes(contentType), 'invalid-input', 'Tipo de imagem inválido.');
           const bytes = await readBody(request, MAX_PHOTO_BYTES);
@@ -50,8 +54,18 @@ export function createApiHandler(options: ApiOptions): (request: IncomingMessage
         const bytes = await readBody(request, 64 * 1024);
         let body: unknown;
         try { body = JSON.parse(bytes.toString('utf8')); } catch { throw new ServiceError('invalid-input', 'JSON inválido.'); }
+        if (body && typeof body === 'object' && 'operation' in body) {
+          const { operation } = body;
+          if (operation === 'reservePhoto' || operation === 'completePhoto' || operation === 'createReport') stage = operation;
+        }
         return dispatchOperation(options.backend, identity.uid, body, identity.name, identity.email);
+      }, error => {
+        if (error && typeof error === 'object' && 'code' in error && typeof error.code === 'number'
+          && Number.isInteger(error.code) && error.code >= 0 && error.code <= 16) grpcCode = error.code;
       });
+      if (!outcome.ok && outcome.error.code === 'unavailable') {
+        console.warn('Operação da API indisponível.', { stage, elapsedMs: Date.now() - startedAt, grpcCode });
+      }
       if (response.destroyed) return;
       if (outcome.ok && Buffer.isBuffer(outcome.value)) {
         response.writeHead(200, { 'Content-Type': 'image/jpeg' }); response.end(outcome.value); return;
