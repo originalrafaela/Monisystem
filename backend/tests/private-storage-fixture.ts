@@ -2,6 +2,7 @@ import { createServer } from 'node:http';
 /** Local wire fixture for Supabase REST; never contacts Supabase or creates external resources. */
 export function privateStorageFixture() {
   const objects = new Map<string, Buffer>();
+  const downloads = new Map<string, number>();
   const server = createServer((request, response) => {
     void (async () => {
       const path = decodeURIComponent(new URL(request.url ?? '/', 'http://localhost').pathname);
@@ -16,6 +17,7 @@ export function privateStorageFixture() {
       if (request.method === 'GET' && path.startsWith('/storage/v1/object/authenticated/test-photos/')) {
         const name = path.slice('/storage/v1/object/authenticated/test-photos/'.length); const object = objects.get(name);
         if (!object) { response.writeHead(404).end(); return; }
+        downloads.set(name, (downloads.get(name) ?? 0) + 1);
         response.setHeader('Content-Length', object.length); response.setHeader('Content-Type', 'image/jpeg'); response.end(object); return;
       }
       if (request.method === 'DELETE' && path === '/storage/v1/object/test-photos') {
@@ -25,5 +27,5 @@ export function privateStorageFixture() {
       response.writeHead(404).end();
     })().catch(() => response.writeHead(500).end());
   });
-  return { server, objects };
+  return { server, objects, downloads };
 }

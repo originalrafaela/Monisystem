@@ -341,6 +341,7 @@ test('Render HTTP + Firebase emulators + private Supabase REST fixture', async t
     });
     assert.equal(uploaded.status, 200);
     await value('completePhoto', { uploadId });
+    assert.equal(fixture.downloads.get(stagingPath), 1);
     const input = { title: 'Ocorrência QA', description: 'Publicação HTTP de teste', idempotencyKey: 'http-publication-e2e',
       categoryId: 'flood', location: center, photoUploadId: uploadId };
     const publication = await value<Awaited<ReturnType<Backend['createReport']>>>('createReport', input);
